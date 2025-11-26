@@ -17,11 +17,11 @@ export interface Translations {
   viewAll: string;
   noResults: string;
   actions: string;
-  
+
   // Header/Navigation
   siteTitle: string;
   siteSubtitle: string;
-  
+
   // Homepage
   heroTitle: string;
   heroSubtitle: string;
@@ -32,11 +32,11 @@ export interface Translations {
   featuresDescription: string;
   latestContentTitle: string;
   latestContentDescription: string;
-  
+
   // Homepage Stats
   devotionalContent: string;
   available: string;
-  
+
   // Features
   featureRichLibraryTitle: string;
   featureRichLibraryDesc: string;
@@ -44,7 +44,7 @@ export interface Translations {
   featureCommunityDesc: string;
   featureDailyUpdatesTitle: string;
   featureDailyUpdatesDesc: string;
-  
+
   // Category Page
   backToHome: string;
   content: string;
@@ -52,7 +52,7 @@ export interface Translations {
   contentComingSoon: string;
   exploreOtherCategories: string;
   viewAllCategories: string;
-  
+
   // Content Page
   publishedOn: string;
   tags: string;
@@ -61,7 +61,7 @@ export interface Translations {
   viewAllContentHome: string;
   share: string;
   mainContent: string;
-  
+
   // Footer
   footerDescription: string;
   newsletter: string;
@@ -73,7 +73,7 @@ export interface Translations {
   connectWith: string;
   copyright: string;
   madeWithLove: string;
-  
+
   // Admin Panel
   adminPanel: string;
   viewWebsite: string;
@@ -84,7 +84,7 @@ export interface Translations {
   allContent: string;
   categoryManagement: string;
   manageDevotionalContent: string;
-  
+
   // Admin Dashboard
   totalContent: string;
   totalCategories: string;
@@ -100,7 +100,7 @@ export interface Translations {
   avgPerWeek: string;
   activeCategories: string;
   noContentYet: string;
-  
+
   // Content Management
   contentManagement: string;
   searchPlaceholder: string;
@@ -115,7 +115,7 @@ export interface Translations {
   contentDeleted: string;
   tryChangingFilters: string;
   startByAddingContent: string;
-  
+
   // Content Form
   contentTitle: string;
   titlePlaceholder: string;
@@ -126,11 +126,12 @@ export interface Translations {
   contentTags: string;
   tagsPlaceholder: string;
   publishedDate: string;
+  interactions: string;
   saveContent: string;
   contentSaved: string;
   contentUpdated: string;
   createAndPublishContent: string;
-  
+
   // Category Management
   categories: string;
   categoryName: string;
@@ -144,7 +145,7 @@ export interface Translations {
   categorySaved: string;
   categoryUpdated: string;
   categoryDeleted: string;
-  
+
   // Validation Messages
   titleRequired: string;
   descriptionRequired: string;
@@ -155,12 +156,12 @@ export interface Translations {
   labelRequired: string;
   iconRequired: string;
   colorRequired: string;
-  
+
   // Additional Admin Keys
   slug: string;
   slugRequired: string;
   publishedDateRequired: string;
-  
+
   // Media upload
   mediaFiles: string;
   uploadMedia: string;
@@ -177,7 +178,7 @@ export interface Translations {
   format: string;
   dimensions: string;
   duration: string;
-  
+
   // Aarti Management
   aartiManagement: string;
   totalSessions: string;
@@ -204,7 +205,7 @@ export interface Translations {
   deleteAartiConfirmMessage: string;
   actionCannotBeUndone: string;
   deleting: string;
-  
+
   // Aarti Create/Edit
   backToAartiManagement: string;
   createNewAartiSession: string;
@@ -221,13 +222,13 @@ export interface Translations {
   godImagesUploadInstructions: string;
   creating: string;
   updating: string;
-  
+
   // Aarti Experience
   interactiveExperience: string;
   sacredAudio: string;
   mobileFriendly: string;
   authenticRituals: string;
-  
+
   // Virtual Aarti Section
   virtualAartiExperience: string;
   virtualAartiDescription: string;
@@ -240,7 +241,7 @@ export interface Translations {
   mobileFriendlyDescription: string;
   startVirtualAarti: string;
   hanumanAartiExample: string;
-  
+
   // Aarti Page
   loadingAartiSessions: string;
   virtualAarti: string;
@@ -251,7 +252,7 @@ export interface Translations {
   startAarti: string;
   gainSpiritualExperience: string;
   connectWithDivine: string;
-  
+
   // Aarti Experience Page
   backToAartiSessions: string;
   chooseImage: string;
@@ -269,12 +270,12 @@ export interface Translations {
   performAgain: string;
   blessed: string;
   yourAartiCompleted: string;
-  
+
   // Admin Aarti Management
   loadingAartiSessionsAdmin: string;
   totalSessionsFiltered: string;
   searchAartiSessionsAdmin: string;
-  
+
   // Admin Pages Additional
   manageCategories: string;
   adjustSearchCriteria: string;
@@ -284,7 +285,7 @@ export interface Translations {
   editAndUpdateContent: string;
   slugLabel: string;
   createNewContentMessage: string;
-  
+
   // Admin Categories Page
   categoryManagementDescription: string;
   noCategoriesFound: string;
@@ -300,7 +301,7 @@ export interface Translations {
   colorYellow: string;
   colorPink: string;
   colorIndigo: string;
-  
+
   // Admin Login Page
   wrongUsernamePassword: string;
   loginError: string;
@@ -313,7 +314,7 @@ export interface Translations {
   loginInformation: string;
   usernamePasswordLoadedFromEnv: string;
   setAdminUsernamePassword: string;
-  
+
   // Aarti Experience Page
   loadingAartiSession: string;
   sessionNotFound: string;
@@ -338,11 +339,11 @@ export const translations: Record<Language, Translations> = {
     viewAll: 'सभी देखें',
     noResults: 'कोई परिणाम नहीं मिला',
     actions: 'कार्य',
-    
+
     // Header/Navigation
     siteTitle: 'भक्ति सागर',
     siteSubtitle: 'Your Daily Dose of Devotion',
-    
+
     // Homepage
     heroTitle: 'हिंदू धर्म की पवित्र भक्ति सामग्री का संग्रह',
     heroSubtitle: 'भक्ति सागर',
@@ -353,11 +354,11 @@ export const translations: Record<Language, Translations> = {
     featuresDescription: 'आध्यात्मिक यात्रा के लिए सबसे विश्वसनीय मंच',
     latestContentTitle: 'नवीनतम भक्ति सामग्री',
     latestContentDescription: 'हमारे नवीनतम संग्रह से अपनी आध्यात्मिक यात्रा को समृद्ध बनाएं',
-    
+
     // Homepage Stats
     devotionalContent: 'भक्ति सामग्री',
     available: 'उपलब्ध',
-    
+
     // Features
     featureRichLibraryTitle: 'समृद्ध सामग्री संग्रह',
     featureRichLibraryDesc: 'हजारों प्रामाणिक भक्ति सामग्री',
@@ -365,7 +366,7 @@ export const translations: Record<Language, Translations> = {
     featureCommunityDesc: 'भक्ति विशेषज्ञों द्वारा चुनी गई सामग्री',
     featureDailyUpdatesTitle: 'दैनिक अपडेट',
     featureDailyUpdatesDesc: 'प्रतिदिन नई आध्यात्मिक सामग्री',
-    
+
     // Category Page
     backToHome: 'होम पर वापस जाएं',
     content: 'सामग्री',
@@ -373,7 +374,7 @@ export const translations: Record<Language, Translations> = {
     contentComingSoon: 'जल्द ही इस श्रेणी में नई सामग्री जोड़ी जाएगी।',
     exploreOtherCategories: 'अन्य श्रेणियों का अन्वेषण करें',
     viewAllCategories: 'सभी श्रेणियों को देखें',
-    
+
     // Content Page
     publishedOn: 'प्रकाशित:',
     tags: 'टैग्स',
@@ -382,7 +383,7 @@ export const translations: Record<Language, Translations> = {
     viewAllContentHome: 'सभी सामग्री देखें',
     share: 'शेयर करें',
     mainContent: 'मुख्य सामग्री',
-    
+
     // Footer
     footerDescription: 'हिंदू धर्म की पवित्र भक्ति सामग्री का संग्रह। भजन, आरती, मंत्र और श्लोक के माध्यम से अपनी आध्यात्मिक यात्रा को आगे बढ़ाएं और दिव्यता का अनुभव करें।',
     newsletter: 'न्यूज़लेटर',
@@ -394,7 +395,7 @@ export const translations: Record<Language, Translations> = {
     connectWith: 'हमसे जुड़ें',
     copyright: '© 2024 भक्ति सागर। सभी अधिकार सुरक्षित।',
     madeWithLove: 'भक्ति भाव से बनाया गया ❤️',
-    
+
     // Admin Panel
     adminPanel: 'एडमिन पैनल',
     viewWebsite: 'वेबसाइट देखें',
@@ -405,7 +406,7 @@ export const translations: Record<Language, Translations> = {
     allContent: 'सभी सामग्री',
     categoryManagement: 'कैटेगरी प्रबंधन',
     manageDevotionalContent: 'भक्ति सामग्री प्रबंधन',
-    
+
     // Admin Dashboard
     totalContent: 'कुल सामग्री',
     totalCategories: 'कुल श्रेणियां',
@@ -421,7 +422,7 @@ export const translations: Record<Language, Translations> = {
     avgPerWeek: 'प्रति सप्ताह औसत (इस माह)',
     activeCategories: 'सक्रिय श्रेणियां',
     noContentYet: 'अभी तक कोई सामग्री नहीं है',
-    
+
     // Content Management
     contentManagement: 'सामग्री प्रबंधन',
     searchPlaceholder: 'शीर्षक, विवरण या टैग में खोजें...',
@@ -436,7 +437,7 @@ export const translations: Record<Language, Translations> = {
     contentDeleted: 'सामग्री सफलतापूर्वक हटा दी गई',
     tryChangingFilters: 'फ़िल्टर बदलने की कोशिश करें',
     startByAddingContent: 'सामग्री जोड़ने से शुरू करें',
-    
+
     // Content Form
     contentTitle: 'शीर्षक',
     titlePlaceholder: 'सामग्री का शीर्षक दर्ज करें',
@@ -447,11 +448,12 @@ export const translations: Record<Language, Translations> = {
     contentTags: 'टैग',
     tagsPlaceholder: 'टैग कॉमा से अलग करें',
     publishedDate: 'प्रकाशन दिनांक',
+    interactions: 'प्रतिक्रियाएं',
     saveContent: 'सामग्री सहेजें',
     contentSaved: 'सामग्री सफलतापूर्वक सहेजी गई',
     contentUpdated: 'सामग्री सफलतापूर्वक अपडेट की गई',
     createAndPublishContent: 'सामग्री बनाने और प्रकाशित करने',
-    
+
     // Category Management
     categories: 'श्रेणियां',
     categoryName: 'श्रेणी नाम',
@@ -465,7 +467,7 @@ export const translations: Record<Language, Translations> = {
     categorySaved: 'श्रेणी सफलतापूर्वक सहेजी गई',
     categoryUpdated: 'श्रेणी सफलतापूर्वक अपडेट की गई',
     categoryDeleted: 'श्रेणी सफलतापूर्वक हटा दी गई',
-    
+
     // Validation Messages
     titleRequired: 'शीर्षक आवश्यक है',
     descriptionRequired: 'विवरण आवश्यक है',
@@ -476,12 +478,12 @@ export const translations: Record<Language, Translations> = {
     labelRequired: 'लेबल आवश्यक है',
     iconRequired: 'आइकन आवश्यक है',
     colorRequired: 'रंग आवश्यक है',
-    
+
     // Additional Admin Keys
     slug: 'स्लग',
     slugRequired: 'स्लग आवश्यक है',
     publishedDateRequired: 'प्रकाशन दिनांक आवश्यक है',
-    
+
     // Media upload
     mediaFiles: 'मीडिया फाइलें',
     uploadMedia: 'मीडिया अपलोड करें',
@@ -498,7 +500,7 @@ export const translations: Record<Language, Translations> = {
     format: 'फॉर्मेट',
     dimensions: 'आयाम',
     duration: 'अवधि',
-    
+
     // Aarti Management
     aartiManagement: 'आरती प्रबंधन',
     totalSessions: 'कुल सत्र',
@@ -525,7 +527,7 @@ export const translations: Record<Language, Translations> = {
     deleteAartiConfirmMessage: 'क्या आप वाकई "{title}" को हटाना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।',
     actionCannotBeUndone: 'यह कार्य पूर्ववत नहीं हो सकता',
     deleting: 'हटाया जा रहा है...',
-    
+
     // Aarti Create/Edit
     backToAartiManagement: 'आरती प्रबंधन पर वापस जाएं',
     createNewAartiSession: 'नया आरती सत्र बनाएं',
@@ -542,13 +544,13 @@ export const translations: Record<Language, Translations> = {
     godImagesUploadInstructions: 'देवी-देवताओं की छवियां अपलोड करें जिन्हें उपयोगकर्ता इस आरती के दौरान चुन सकते हैं। आप कई छवियां अपलोड कर सकते हैं।',
     creating: 'बनाया जा रहा है...',
     updating: 'अपडेट किया जा रहा है...',
-    
+
     // Aarti Experience
     interactiveExperience: 'इंटरैक्टिव अनुभव',
     sacredAudio: 'दिव्य ऑडियो',
     mobileFriendly: 'मोबाइल फ्रेंडली',
     authenticRituals: 'दिव्य प्रक्रियाएं',
-    
+
     // Virtual Aarti Section
     virtualAartiExperience: 'वर्चुअल आरती अनुभव 🪔',
     virtualAartiDescription: 'हमारे इंटरैक्टिव वर्चुअल आरती सत्रों के माध्यम से दिव्य कृपा का अनुभव करें। पवित्र दीया चलाकर आध्यात्मिक ऊर्जा से जुड़ें।',
@@ -561,7 +563,7 @@ export const translations: Record<Language, Translations> = {
     mobileFriendlyDescription: 'टच सपोर्ट के साथ मोबाइल डिवाइस के लिए अनुकूलित',
     startVirtualAarti: 'वर्चुअल आरती शुरू करें',
     hanumanAartiExample: 'भगवान हनुमान जी की आरती',
-    
+
     // Aarti Page
     loadingAartiSessions: 'आरती सत्र लोड हो रहे हैं...',
     virtualAarti: 'वर्चुअल आरती 🪔',
@@ -572,7 +574,7 @@ export const translations: Record<Language, Translations> = {
     startAarti: 'आरती शुरू करें',
     gainSpiritualExperience: 'आध्यात्मिक अनुभव प्राप्त करें',
     connectWithDivine: 'हमारे इंटरैक्टिव वर्चुअल आरती अनुभव के माध्यम से दिव्य से जुड़ें। स्क्रीन पर पवित्र दीया चलाएं और आध्यात्मिक ऊर्जा महसूस करें।',
-    
+
     // Aarti Experience Page
     backToAartiSessions: 'आरती सत्रों पर वापस जाएं',
     chooseImage: 'छवि चुनें',
@@ -590,12 +592,12 @@ export const translations: Record<Language, Translations> = {
     performAgain: 'फिर से करें',
     blessed: 'आशीर्वाद!',
     yourAartiCompleted: 'आपकी आरती पूर्ण हो गई है',
-    
+
     // Admin Aarti Management
     loadingAartiSessionsAdmin: 'आरती सत्र लोड हो रहे हैं...',
     totalSessionsFiltered: 'कुल सत्र: {total}, फ़िल्टर किए गए: {filtered}',
     searchAartiSessionsAdmin: 'आरती सत्र खोजें...',
-    
+
     // Admin Pages Additional
     manageCategories: 'श्रेणियां प्रबंधित करें',
     adjustSearchCriteria: 'अपने खोज शब्द या फ़िल्टर बदलकर फिर से कोशिश करें',
@@ -605,7 +607,7 @@ export const translations: Record<Language, Translations> = {
     editAndUpdateContent: 'सामग्री को संपादित करें और अपडेट करें',
     slugLabel: 'स्लग (URL) *',
     createNewContentMessage: 'नई भक्ति सामग्री बनाएं और प्रकाशित करें',
-    
+
     // Admin Categories Page
     categoryManagementDescription: 'सामग्री की श्रेणियों को जोड़ें, संपादित करें और प्रबंधित करें',
     noCategoriesFound: 'कोई कैटेगरी नहीं मिली',
@@ -621,7 +623,7 @@ export const translations: Record<Language, Translations> = {
     colorYellow: 'पीला',
     colorPink: 'गुलाबी',
     colorIndigo: 'जामुनी',
-    
+
     // Admin Login Page
     wrongUsernamePassword: 'गलत उपयोगकर्ता नाम या पासवर्ड',
     loginError: 'लॉगिन में त्रुटि हुई',
@@ -634,13 +636,13 @@ export const translations: Record<Language, Translations> = {
     loginInformation: 'प्रवेश जानकारी:',
     usernamePasswordLoadedFromEnv: 'उपयोगकर्ता नाम और पासवर्ड .env.local फ़ाइल से लोड होते हैं',
     setAdminUsernamePassword: 'ADMIN_USERNAME और ADMIN_PASSWORD सेट करें',
-    
+
     // Aarti Experience Page
     loadingAartiSession: 'आरती सत्र लोड हो रहा है...',
     sessionNotFound: 'सत्र नहीं मिला',
     sessionNotFoundMessage: 'आपके द्वारा खोजा जा रहा आरती सत्र मौजूद नहीं है।',
   },
-  
+
   en: {
     // Common
     home: 'Home',
@@ -658,11 +660,11 @@ export const translations: Record<Language, Translations> = {
     viewAll: 'View All',
     noResults: 'No results found',
     actions: 'Actions',
-    
+
     // Header/Navigation
     siteTitle: 'Bhakti Sagar',
     siteSubtitle: 'Your Daily Dose of Devotion',
-    
+
     // Homepage
     heroTitle: 'Treasure of Sacred Devotional Content',
     heroSubtitle: 'Bhakti Sagar',
@@ -673,11 +675,11 @@ export const translations: Record<Language, Translations> = {
     featuresDescription: 'Complete solution for your spiritual needs',
     latestContentTitle: 'Latest Content',
     latestContentDescription: 'Check out recently added devotional content',
-    
+
     // Homepage Stats
     devotionalContent: 'Devotional Content',
     available: 'Available',
-    
+
     // Features
     featureRichLibraryTitle: 'Rich Library',
     featureRichLibraryDesc: 'Thousands of authentic devotional content',
@@ -685,7 +687,7 @@ export const translations: Record<Language, Translations> = {
     featureCommunityDesc: 'Content curated by devotional experts',
     featureDailyUpdatesTitle: 'Daily Updates',
     featureDailyUpdatesDesc: 'Fresh spiritual content every day',
-    
+
     // Category Page
     backToHome: 'Back to Home',
     content: 'Content',
@@ -693,7 +695,7 @@ export const translations: Record<Language, Translations> = {
     contentComingSoon: 'New content will be added to this category soon.',
     exploreOtherCategories: 'Explore Other Categories',
     viewAllCategories: 'View All Categories',
-    
+
     // Content Page
     publishedOn: 'Published:',
     tags: 'Tags',
@@ -702,7 +704,7 @@ export const translations: Record<Language, Translations> = {
     viewAllContentHome: 'View All Content',
     share: 'Share',
     mainContent: 'Main Content',
-    
+
     // Footer
     footerDescription: 'Collection of sacred Hindu devotional content. Advance your spiritual journey through bhajans, aartis, mantras and shlokas and experience divinity.',
     newsletter: 'Get Daily Inspiration',
@@ -714,7 +716,7 @@ export const translations: Record<Language, Translations> = {
     connectWith: 'Connect With Us',
     copyright: '© 2024 Bhakti Sagar. All rights reserved.',
     madeWithLove: 'Made with devotion ❤️',
-    
+
     // Admin Panel
     adminPanel: 'Admin Panel',
     viewWebsite: 'View Website',
@@ -725,7 +727,7 @@ export const translations: Record<Language, Translations> = {
     allContent: 'All Content',
     categoryManagement: 'Category Management',
     manageDevotionalContent: 'Manage Devotional Content',
-    
+
     // Admin Dashboard
     totalContent: 'Total Content',
     totalCategories: 'Total Categories',
@@ -741,7 +743,7 @@ export const translations: Record<Language, Translations> = {
     avgPerWeek: 'Average per Week (This Month)',
     activeCategories: 'Active Categories',
     noContentYet: 'No content available yet',
-    
+
     // Content Management
     contentManagement: 'Content Management',
     searchPlaceholder: 'Search in title, description or tags...',
@@ -756,7 +758,7 @@ export const translations: Record<Language, Translations> = {
     contentDeleted: 'Content deleted successfully',
     tryChangingFilters: 'Try changing filters',
     startByAddingContent: 'Start by adding content',
-    
+
     // Content Form
     contentTitle: 'Title',
     titlePlaceholder: 'Enter content title',
@@ -767,11 +769,12 @@ export const translations: Record<Language, Translations> = {
     contentTags: 'Tags',
     tagsPlaceholder: 'Separate tags with commas',
     publishedDate: 'Published Date',
+    interactions: 'Interactions',
     saveContent: 'Save Content',
     contentSaved: 'Content saved successfully',
     contentUpdated: 'Content updated successfully',
     createAndPublishContent: 'Create and Publish Content',
-    
+
     // Category Management
     categories: 'Categories',
     categoryName: 'Category Name',
@@ -785,7 +788,7 @@ export const translations: Record<Language, Translations> = {
     categorySaved: 'Category saved successfully',
     categoryUpdated: 'Category updated successfully',
     categoryDeleted: 'Category deleted successfully',
-    
+
     // Validation Messages
     titleRequired: 'Title is required',
     descriptionRequired: 'Description is required',
@@ -796,12 +799,12 @@ export const translations: Record<Language, Translations> = {
     labelRequired: 'Label is required',
     iconRequired: 'Icon is required',
     colorRequired: 'Color is required',
-    
+
     // Additional Admin Keys
     slug: 'Slug',
     slugRequired: 'Slug is required',
     publishedDateRequired: 'Published date is required',
-    
+
     // Media upload
     mediaFiles: 'Media Files',
     uploadMedia: 'Upload Media',
@@ -818,7 +821,7 @@ export const translations: Record<Language, Translations> = {
     format: 'Format',
     dimensions: 'Dimensions',
     duration: 'Duration',
-    
+
     // Aarti Management
     aartiManagement: 'Aarti Management',
     totalSessions: 'Total Sessions',
@@ -845,7 +848,7 @@ export const translations: Record<Language, Translations> = {
     deleteAartiConfirmMessage: 'Are you sure you want to delete "{title}"? This action cannot be undone.',
     actionCannotBeUndone: 'Action cannot be undone',
     deleting: 'Deleting',
-    
+
     // Aarti Create/Edit
     backToAartiManagement: 'Back to Aarti Management',
     createNewAartiSession: 'Create New Aarti Session',
@@ -862,13 +865,13 @@ export const translations: Record<Language, Translations> = {
     godImagesUploadInstructions: 'Upload images of gods/goddesses that users can choose from during this aarti. You can upload multiple images.',
     creating: 'Creating...',
     updating: 'Updating...',
-    
+
     // Aarti Experience
     interactiveExperience: 'Interactive Experience',
     sacredAudio: 'Sacred Audio',
     mobileFriendly: 'Mobile Friendly',
     authenticRituals: 'Authentic Rituals',
-    
+
     // Virtual Aarti Section
     virtualAartiExperience: 'Virtual Aarti Experience 🪔',
     virtualAartiDescription: 'Experience the divine grace through our interactive virtual aarti sessions. Move the sacred diya and connect with the spiritual energy.',
@@ -881,7 +884,7 @@ export const translations: Record<Language, Translations> = {
     mobileFriendlyDescription: 'Optimized for mobile devices with touch support',
     startVirtualAarti: 'Start Virtual Aarti',
     hanumanAartiExample: 'Lord Hanuman\'s Aarti',
-    
+
     // Aarti Page
     loadingAartiSessions: 'Loading aarti sessions...',
     virtualAarti: 'Virtual Aarti 🪔',
@@ -892,7 +895,7 @@ export const translations: Record<Language, Translations> = {
     startAarti: 'Start Aarti',
     gainSpiritualExperience: 'Gain Spiritual Experience',
     connectWithDivine: 'Connect with the divine through our interactive virtual aarti experience. Move the sacred diya across the screen and feel the spiritual energy.',
-    
+
     // Aarti Experience Page
     backToAartiSessions: 'Back to Aarti Sessions',
     chooseImage: 'Choose Image',
@@ -910,12 +913,12 @@ export const translations: Record<Language, Translations> = {
     performAgain: 'Perform Again',
     blessed: 'Blessed!',
     yourAartiCompleted: 'Your aarti has been completed',
-    
+
     // Admin Aarti Management
     loadingAartiSessionsAdmin: 'Loading aarti sessions...',
     totalSessionsFiltered: 'Total Sessions: {total}, Filtered: {filtered}',
     searchAartiSessionsAdmin: 'Search aarti sessions...',
-    
+
     // Admin Pages Additional
     manageCategories: 'Manage Categories',
     adjustSearchCriteria: 'Try adjusting your search criteria',
@@ -925,7 +928,7 @@ export const translations: Record<Language, Translations> = {
     editAndUpdateContent: 'Edit and update content',
     slugLabel: 'Slug (URL) *',
     createNewContentMessage: 'Create and publish new devotional content',
-    
+
     // Admin Categories Page
     categoryManagementDescription: 'Add, edit and manage content categories',
     noCategoriesFound: 'No categories found',
@@ -941,7 +944,7 @@ export const translations: Record<Language, Translations> = {
     colorYellow: 'Yellow',
     colorPink: 'Pink',
     colorIndigo: 'Indigo',
-    
+
     // Admin Login Page
     wrongUsernamePassword: 'Wrong username or password',
     loginError: 'Login error occurred',
@@ -954,13 +957,13 @@ export const translations: Record<Language, Translations> = {
     loginInformation: 'Login Information:',
     usernamePasswordLoadedFromEnv: 'Username and password are loaded from .env.local file',
     setAdminUsernamePassword: 'Set ADMIN_USERNAME and ADMIN_PASSWORD',
-    
+
     // Aarti Experience Page
     loadingAartiSession: 'Loading aarti session...',
     sessionNotFound: 'Session Not Found',
     sessionNotFoundMessage: 'The aarti session you\'re looking for doesn\'t exist.',
   },
-  
+
   gu: {
     // Common
     home: 'ઘર',
@@ -978,11 +981,11 @@ export const translations: Record<Language, Translations> = {
     viewAll: 'બધું જુઓ',
     noResults: 'કોઈ પરિણામ મળ્યા નથી',
     actions: 'કાર્યો',
-    
+
     // Header/Navigation
     siteTitle: 'ભક્તિ સાગર',
     siteSubtitle: 'તમારો દૈનિક ભક્તિ ખોરાક',
-    
+
     // Homepage
     heroTitle: 'પવિત્ર ભક્તિ સામગ્રીનો ખજાનો',
     heroSubtitle: 'ભક્તિ સાગર',
@@ -993,11 +996,11 @@ export const translations: Record<Language, Translations> = {
     featuresDescription: 'તમારી આધ્યાત્મિક જરૂરિયાતો માટે સંપૂર્ણ સમાધાન',
     latestContentTitle: 'નવીનતમ સામગ્રી',
     latestContentDescription: 'તાજેતરમાં ઉમેરાયેલી ભક્તિ સામગ્રી જુઓ',
-    
+
     // Homepage Stats
     devotionalContent: 'ભક્તિ સામગ્રી',
     available: 'ઉપલબ્ધ',
-    
+
     // Features
     featureRichLibraryTitle: 'સમૃદ્ધ પુસ્તકાલય',
     featureRichLibraryDesc: 'હજારો પ્રામાણિક ભક્તિ સામગ્રી',
@@ -1005,7 +1008,7 @@ export const translations: Record<Language, Translations> = {
     featureCommunityDesc: 'ભક્તિ નિષ્ણાતો દ્વારા પસંદ કરેલી સામગ્રી',
     featureDailyUpdatesTitle: 'દૈનિક અપડેટ',
     featureDailyUpdatesDesc: 'દરરોજ નવી આધ્યાત્મિક સામગ્રી',
-    
+
     // Category Page
     backToHome: 'હોમ પર પાછા જાઓ',
     content: 'સામગ્રી',
@@ -1013,7 +1016,7 @@ export const translations: Record<Language, Translations> = {
     contentComingSoon: 'જલ્દીથી આ કેટેગરીમાં નવી સામગ્રી ઉમેરવામાં આવશે.',
     exploreOtherCategories: 'અન્ય કેટેગરીઓ પર અન્વેષણ કરો',
     viewAllCategories: 'બધી કેટેગરીઓ જુઓ',
-    
+
     // Content Page
     publishedOn: 'પ્રકાશિત:',
     tags: 'ટેગ્સ',
@@ -1022,7 +1025,7 @@ export const translations: Record<Language, Translations> = {
     viewAllContentHome: 'બધી સામગ્રી જુઓ',
     share: 'શેર કરો',
     mainContent: 'મુખ્ય સામગ્રી',
-    
+
     // Footer
     footerDescription: 'હિન્દુ ધર્મની પવિત્ર ભક્તિ સામગ્રીનો સંગ્રહ. ભજન, આરતી, મંત્ર અને શ્લોક દ્વારા તમારી આધ્યાત્મિક યાત્રાને આગળ વધારો અને દિવ્યતાનો અનુભવ કરો.',
     newsletter: 'દૈનિક પ્રેરણા મેળવો',
@@ -1034,7 +1037,7 @@ export const translations: Record<Language, Translations> = {
     connectWith: 'અમારી સાથે જોડાઓ',
     copyright: '© 2024 ભક્તિ સાગર. બધા અધિકારો સુરક્ષિત.',
     madeWithLove: 'ભક્તિભાવથી બનાવેલ ❤️',
-    
+
     // Admin Panel
     adminPanel: 'એડમિન પેનલ',
     viewWebsite: 'વેબસાઈટ જુઓ',
@@ -1045,7 +1048,7 @@ export const translations: Record<Language, Translations> = {
     allContent: 'બધી સામગ્રી',
     categoryManagement: 'કેટેગરી વ્યવસ્થાપન',
     manageDevotionalContent: 'ભક્તિ સામગ્રી પ્રબંધન',
-    
+
     // Admin Dashboard
     totalContent: 'કુલ સામગ્રી',
     totalCategories: 'કુલ કેટેગરીઓ',
@@ -1061,7 +1064,7 @@ export const translations: Record<Language, Translations> = {
     avgPerWeek: 'સપ્તાહ દીઠ સરેરાશ (આ મહિને)',
     activeCategories: 'સક્રિય કેટેગરીઓ',
     noContentYet: 'હજુ સુધી કોઈ સામગ્રી ઉપલબ્ધ નથી',
-    
+
     // Content Management
     contentManagement: 'સામગ્રી વ્યવસ્થાપન',
     searchPlaceholder: 'શીર્ષક, વર્ણન અથવા ટેગ્સમાં શોધો...',
@@ -1076,7 +1079,7 @@ export const translations: Record<Language, Translations> = {
     contentDeleted: 'સામગ્રી સફળતાપૂર્વક ડિલીટ થઈ',
     tryChangingFilters: 'ફિલ્ટર બદલવા પ્રયાસ કરો',
     startByAddingContent: 'સામગ્રી ઉમેરવાથી શરૂ કરો',
-    
+
     // Content Form
     contentTitle: 'શીર્ષક',
     titlePlaceholder: 'સામગ્રીનું શીર્ષક દાખલ કરો',
@@ -1087,11 +1090,12 @@ export const translations: Record<Language, Translations> = {
     contentTags: 'ટેગ્સ',
     tagsPlaceholder: 'ટેગ્સને કોમા વડે અલગ કરો',
     publishedDate: 'પ્રકાશન તારીખ',
+    interactions: 'પ્રતિક્રિયાઓ',
     saveContent: 'સામગ્રી સેવ કરો',
     contentSaved: 'સામગ્રી સફળતાપૂર્વક સેવ થઈ',
     contentUpdated: 'સામગ્રી સફળતાપૂર્વક અપડેટ થઈ',
     createAndPublishContent: 'સામગ્રી બનાવવા અને પ્રકાશિત કરવા',
-    
+
     // Category Management
     categories: 'કેટેગરીઓ',
     categoryName: 'કેટેગરી નામ',
@@ -1105,7 +1109,7 @@ export const translations: Record<Language, Translations> = {
     categorySaved: 'કેટેગરી સફળતાપૂર્વક સેવ થઈ',
     categoryUpdated: 'કેટેગરી સફળતાપૂર્વક અપડેટ થઈ',
     categoryDeleted: 'કેટેગરી સફળતાપૂર્વક ડિલીટ થઈ',
-    
+
     // Validation Messages
     titleRequired: 'શીર્ષક આવશ્યક છે',
     descriptionRequired: 'વર્ણન આવશ્યક છે',
@@ -1116,12 +1120,12 @@ export const translations: Record<Language, Translations> = {
     labelRequired: 'લેબલ આવશ્યક છે',
     iconRequired: 'આઇકન આવશ્યક છે',
     colorRequired: 'રંગ આવશ્યક છે',
-    
+
     // Additional Admin Keys
     slug: 'સ્લગ',
     slugRequired: 'સ્લગ આવશ્યક છે',
     publishedDateRequired: 'પ્રકાશન તારીખ આવશ્યક છે',
-    
+
     // Media upload
     mediaFiles: 'મીડિયા ફાઇલો',
     uploadMedia: 'મીડિયા અપલોડ કરો',
@@ -1138,7 +1142,7 @@ export const translations: Record<Language, Translations> = {
     format: 'ફૉર્મેટ',
     dimensions: 'આયામ',
     duration: 'અવધિ',
-    
+
     // Aarti Management
     aartiManagement: 'ભક્તિ સત્ર પ્રબંધન',
     totalSessions: 'કુલ સત્ર',
@@ -1165,7 +1169,7 @@ export const translations: Record<Language, Translations> = {
     deleteAartiConfirmMessage: 'શું તમે વાસ્તવમાં "{title}" ને હટાવવા માંગો છો? આ ક્રિયા પાછી કરી શકાશે નહીં।',
     actionCannotBeUndone: 'કાર્ય વાતલીક્ષાની વાતલીક્ષામાં નથી',
     deleting: 'હટાવવાનો કાર્ય',
-    
+
     // Aarti Create/Edit
     backToAartiManagement: 'ભક્તિ સત્ર પ્રબંધન પર વાતલીક્ષા',
     createNewAartiSession: 'નવી ભક્તિ સત્ર બનાવવા',
@@ -1182,13 +1186,13 @@ export const translations: Record<Language, Translations> = {
     godImagesUploadInstructions: 'ગોદ છવિઓ અપલોડવા માટે નિર્દેશાઓ',
     creating: 'બનાવવા',
     updating: 'અપડેટ કરવા',
-    
+
     // Aarti Experience
     interactiveExperience: 'ઇન્ટરેક્ટિવ અનુભવ',
     sacredAudio: 'દિવ્ય ઑડિયો',
     mobileFriendly: 'મોબાઇલ ફ્રેનડલી',
     authenticRituals: 'દિવ્ય પ્રક્રિયાઓ',
-    
+
     // Virtual Aarti Section
     virtualAartiExperience: 'વર્ચ્યુઅલ આરતી અનુભવ 🪔',
     virtualAartiDescription: 'અમારા ઇન્ટરેક્ટિવ વર્ચ્યુઅલ આરતી સેશનો દ્વારા દિવ્ય કૃપાનો અનુભવ કરો। પવિત્ર દિવો ચલાવો અને આધ્યાત્મિક શક્તિ સાથે જોડાઓ।',
@@ -1201,7 +1205,7 @@ export const translations: Record<Language, Translations> = {
     mobileFriendlyDescription: 'ટચ સપોર્ટ સાથે મોબાઇલ ઉપકરણો માટે અનુકૂલિત',
     startVirtualAarti: 'વર્ચ્યુઅલ આરતી શરૂ કરો',
     hanumanAartiExample: 'ભગવાન હનુમાન જીની આરતી',
-    
+
     // Aarti Page
     loadingAartiSessions: 'આરતી સત્રો લોડ થઈ રહ્યા છે...',
     virtualAarti: 'વર્ચ્યુઅલ આરતી 🪔',
@@ -1212,7 +1216,7 @@ export const translations: Record<Language, Translations> = {
     startAarti: 'આરતી શરૂ કરો',
     gainSpiritualExperience: 'આધ્યાત્મિક અનુભવ મેળવો',
     connectWithDivine: 'અમારા ઇન્ટરેક્ટિવ વર્ચ્યુઅલ આરતી અનુભવ દ્વારા દિવ્ય સાથે જોડાઓ। સ્ક્રીન પર પવિત્ર દિવો ચલાવો અને આધ્યાત્મિક શક્તિ અનુભવો।',
-    
+
     // Aarti Experience Page
     backToAartiSessions: 'આરતી સત્રોમાં પાછા જાઓ',
     chooseImage: 'છબી પસંદ કરો',
@@ -1230,12 +1234,12 @@ export const translations: Record<Language, Translations> = {
     performAgain: 'ફરી કરો',
     blessed: 'આશીર્વાદ!',
     yourAartiCompleted: 'તમારી આરતી પૂર્ણ થઈ છે',
-    
+
     // Admin Aarti Management
     loadingAartiSessionsAdmin: 'આરતી સત્રો લોડ થઈ રહ્યા છે...',
     totalSessionsFiltered: 'કુલ સત્રો: {total}, ફિલ્ટર કરેલા: {filtered}',
     searchAartiSessionsAdmin: 'આરતી સત્રો શોધો...',
-    
+
     // Admin Pages Additional
     manageCategories: 'કેટેગરીઝ સંચાલિત કરો',
     adjustSearchCriteria: 'તમારા શોધ માપદંડ સમાયોજિત કરીને ફરીથી પ્રયાસ કરો',
@@ -1245,7 +1249,7 @@ export const translations: Record<Language, Translations> = {
     editAndUpdateContent: 'સામગ્રી સંપાદિત કરો અને અપડેટ કરો',
     slugLabel: 'સ્લગ (URL) *',
     createNewContentMessage: 'નવી ભક્તિ સામગ્રી બનાવો અને પ્રકાશિત કરો',
-    
+
     // Admin Categories Page
     categoryManagementDescription: 'સામગ્રી શ્રેણીઓ ઉમેરો, સંપાદિત કરો અને સંચાલિત કરો',
     noCategoriesFound: 'કોઈ કેટેગરીઝ મળી નથી',
@@ -1261,7 +1265,7 @@ export const translations: Record<Language, Translations> = {
     colorYellow: 'પીળો',
     colorPink: 'ગુલાબી',
     colorIndigo: 'જાંબુડી',
-    
+
     // Admin Login Page
     wrongUsernamePassword: 'ખોટું વપરાશકર્તા નામ અથવા પાસવર્ડ',
     loginError: 'લોગિન ભૂલ આવી',
@@ -1274,7 +1278,7 @@ export const translations: Record<Language, Translations> = {
     loginInformation: 'લોગિન માહિતી:',
     usernamePasswordLoadedFromEnv: 'વપરાશકર્તા નામ અને પાસવર્ડ .env.local ફાઇલમાંથી લોડ થાય છે',
     setAdminUsernamePassword: 'ADMIN_USERNAME અને ADMIN_PASSWORD સેટ કરો',
-    
+
     // Aarti Experience Page
     loadingAartiSession: 'આરતી સત્ર લોડ થઈ રહ્યું છે...',
     sessionNotFound: 'સત્ર મળ્યું નથી',

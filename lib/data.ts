@@ -10,6 +10,8 @@ export interface DevotionalContent {
   publishedAt: string;
   content: string;
   media?: MediaFile[]; // Optional media files (images, audio, video)
+  likes?: number;
+  dislikes?: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -267,7 +269,7 @@ export function getAllContent(): DevotionalContent[] {
       if (savedContent) {
         const adminContent = JSON.parse(savedContent);
         if (Array.isArray(adminContent) && adminContent.length > 0) {
-          return [...adminContent].sort((a, b) => 
+          return [...adminContent].sort((a, b) =>
             new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
           );
         }
@@ -276,9 +278,9 @@ export function getAllContent(): DevotionalContent[] {
       console.warn('Error loading admin content:', error);
     }
   }
-  
+
   // Fall back to mock data
-  return [...mockContent].sort((a, b) => 
+  return [...mockContent].sort((a, b) =>
     new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
   );
 }
@@ -300,7 +302,7 @@ export function getContentBySlug(slug: string): DevotionalContent | null {
       console.warn('Error loading admin content:', error);
     }
   }
-  
+
   // Fall back to mock data
   return mockContent.find(content => content.slug === slug) || null;
 }

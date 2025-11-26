@@ -48,6 +48,8 @@ interface DevotionalContentDocument {
   publishedAt: string;
   content: string;
   media?: MediaFile[]; // Optional media files (images, audio, video)
+  likes?: number;
+  dislikes?: number;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -78,6 +80,8 @@ function documentToContent(doc: DevotionalContentDocument): DevotionalContent {
     publishedAt: doc.publishedAt,
     content: doc.content,
     media: doc.media,
+    likes: doc.likes || 0,
+    dislikes: doc.dislikes || 0,
     createdAt: doc.createdAt?.toISOString() || new Date().toISOString(),
     updatedAt: doc.updatedAt?.toISOString() || new Date().toISOString()
   };
@@ -94,6 +98,8 @@ function contentToDocument(content: Omit<DevotionalContent, 'id'>): Omit<Devotio
     publishedAt: content.publishedAt,
     content: content.content,
     media: content.media,
+    likes: content.likes || 0,
+    dislikes: content.dislikes || 0,
     createdAt: new Date(),
     updatedAt: new Date()
   };
@@ -165,18 +171,18 @@ function aartiSessionToDocument(session: Omit<AartiSession, 'id' | 'createdAt' |
 
 // Database service class
 export class DevotionalContentService {
-  
+
   // Get all content
   static async getAllContent(): Promise<DevotionalContent[]> {
     try {
       const db = await getDatabase();
       const collection = db.collection<DevotionalContentDocument>(COLLECTION_NAME);
-      
+
       const documents = await collection
         .find({})
         .sort({ publishedAt: -1, createdAt: -1 })
         .toArray();
-      
+
       return documents.map(documentToContent);
     } catch (error) {
       console.error('Error fetching all content:', error);
@@ -189,9 +195,9 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<DevotionalContentDocument>(COLLECTION_NAME);
-      
+
       const document = await collection.findOne({ slug });
-      
+
       return document ? documentToContent(document) : null;
     } catch (error) {
       console.error('Error fetching content by slug:', error);
@@ -204,9 +210,9 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<DevotionalContentDocument>(COLLECTION_NAME);
-      
+
       const document = await collection.findOne({ _id: new ObjectId(id) });
-      
+
       return document ? documentToContent(document) : null;
     } catch (error) {
       console.error('Error fetching content by ID:', error);
@@ -219,12 +225,12 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<DevotionalContentDocument>(COLLECTION_NAME);
-      
+
       const documents = await collection
         .find({ categoryId })
         .sort({ publishedAt: -1, createdAt: -1 })
         .toArray();
-      
+
       return documents.map(documentToContent);
     } catch (error) {
       console.error('Error fetching content by category:', error);
@@ -237,13 +243,13 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<DevotionalContentDocument>(COLLECTION_NAME);
-      
+
       const documents = await collection
         .find({})
         .sort({ publishedAt: -1, createdAt: -1 })
         .limit(limit)
         .toArray();
-      
+
       return documents.map(documentToContent);
     } catch (error) {
       console.error('Error fetching recent content:', error);
@@ -256,21 +262,21 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<DevotionalContentDocument>(COLLECTION_NAME);
-      
+
       // Check if slug already exists
       const existingContent = await collection.findOne({ slug: content.slug });
       if (existingContent) {
         throw new Error('Content with this slug already exists');
       }
-      
+
       const document = contentToDocument(content);
       const result = await collection.insertOne(document);
-      
+
       const newContent = await collection.findOne({ _id: result.insertedId });
       if (!newContent) {
         throw new Error('Failed to retrieve created content');
       }
-      
+
       return documentToContent(newContent);
     } catch (error) {
       console.error('Error creating content:', error);
@@ -283,7 +289,7 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<DevotionalContentDocument>(COLLECTION_NAME);
-      
+
       // If updating slug, check for conflicts
       if (updates.slug && updates.slug !== slug) {
         const existingContent = await collection.findOne({ slug: updates.slug });
@@ -291,12 +297,12 @@ export class DevotionalContentService {
           throw new Error('Content with this slug already exists');
         }
       }
-      
+
       // Create update document with proper types for MongoDB
       const updateDoc: Partial<DevotionalContentDocument> = {
         updatedAt: new Date()
       };
-      
+
       // Only include fields that should be updated
       if (updates.title) updateDoc.title = updates.title;
       if (updates.slug) updateDoc.slug = updates.slug;
@@ -306,16 +312,41 @@ export class DevotionalContentService {
       if (updates.publishedAt) updateDoc.publishedAt = updates.publishedAt;
       if (updates.content) updateDoc.content = updates.content;
       if (updates.media) updateDoc.media = updates.media;
-      
+
       const result = await collection.findOneAndUpdate(
         { slug },
         { $set: updateDoc },
         { returnDocument: 'after' }
       );
-      
+
       return result ? documentToContent(result) : null;
     } catch (error) {
       console.error('Error updating content:', error);
+      throw error;
+    }
+  }
+
+  // Update interaction counts (likes/dislikes)
+  static async updateInteraction(slug: string, updates: { likes?: number, dislikes?: number }): Promise<DevotionalContent | null> {
+    try {
+      const db = await getDatabase();
+      const collection = db.collection<DevotionalContentDocument>(COLLECTION_NAME);
+
+      const incUpdate: Record<string, number> = {};
+      if (updates.likes) incUpdate.likes = updates.likes;
+      if (updates.dislikes) incUpdate.dislikes = updates.dislikes;
+
+      if (Object.keys(incUpdate).length === 0) return null;
+
+      const result = await collection.findOneAndUpdate(
+        { slug },
+        { $inc: incUpdate },
+        { returnDocument: 'after' }
+      );
+
+      return result ? documentToContent(result) : null;
+    } catch (error) {
+      console.error('Error updating interaction:', error);
       throw error;
     }
   }
@@ -325,9 +356,9 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<DevotionalContentDocument>(COLLECTION_NAME);
-      
+
       const result = await collection.deleteOne({ slug });
-      
+
       return result.deletedCount > 0;
     } catch (error) {
       console.error('Error deleting content:', error);
@@ -340,9 +371,9 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<DevotionalContentDocument>(COLLECTION_NAME);
-      
+
       const searchRegex = new RegExp(query, 'i');
-      
+
       const documents = await collection
         .find({
           $or: [
@@ -354,7 +385,7 @@ export class DevotionalContentService {
         })
         .sort({ publishedAt: -1, createdAt: -1 })
         .toArray();
-      
+
       return documents.map(documentToContent);
     } catch (error) {
       console.error('Error searching content:', error);
@@ -367,7 +398,7 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<DevotionalContentDocument>(COLLECTION_NAME);
-      
+
       const stats = await collection.aggregate([
         {
           $group: {
@@ -376,14 +407,14 @@ export class DevotionalContentService {
           }
         }
       ]).toArray();
-      
+
       const total = await collection.countDocuments();
-      
+
       const categoryStats = stats.reduce((acc, stat) => {
         acc[stat._id] = stat.count;
         return acc;
       }, {} as Record<string, number>);
-      
+
       return {
         total,
         categoryStats
@@ -401,12 +432,12 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<CategoryDocument>(CATEGORIES_COLLECTION);
-      
+
       const documents = await collection
         .find({})
         .sort({ name: 1 })
         .toArray();
-      
+
       return documents.map(documentToCategory);
     } catch (error) {
       console.error('Error fetching categories:', error);
@@ -419,9 +450,9 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<CategoryDocument>(CATEGORIES_COLLECTION);
-      
+
       const document = await collection.findOne({ _id: new ObjectId(id) });
-      
+
       return document ? documentToCategory(document) : null;
     } catch (error) {
       console.error('Error fetching category by ID:', error);
@@ -434,21 +465,21 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<CategoryDocument>(CATEGORIES_COLLECTION);
-      
+
       // Check if category name already exists
       const existingCategory = await collection.findOne({ name: category.name });
       if (existingCategory) {
         throw new Error('Category with this name already exists');
       }
-      
+
       const document = categoryToDocument(category);
       const result = await collection.insertOne(document);
-      
+
       const newCategory = await collection.findOne({ _id: result.insertedId });
       if (!newCategory) {
         throw new Error('Failed to retrieve created category');
       }
-      
+
       return documentToCategory(newCategory);
     } catch (error) {
       console.error('Error creating category:', error);
@@ -461,23 +492,23 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<CategoryDocument>(CATEGORIES_COLLECTION);
-      
+
       // If updating name, check for conflicts
       if (updates.name) {
-        const existingCategory = await collection.findOne({ 
-          name: updates.name, 
+        const existingCategory = await collection.findOne({
+          name: updates.name,
           _id: { $ne: new ObjectId(id) }
         });
         if (existingCategory) {
           throw new Error('Category with this name already exists');
         }
       }
-      
+
       // Create update document with proper types
       const updateDoc: Partial<CategoryDocument> = {
         updatedAt: new Date()
       };
-      
+
       // Only include fields that should be updated
       if (updates.name) updateDoc.name = updates.name;
       if (updates.label) updateDoc.label = updates.label;
@@ -485,13 +516,13 @@ export class DevotionalContentService {
       if (updates.icon) updateDoc.icon = updates.icon;
       if (updates.iconPublicId) updateDoc.iconPublicId = updates.iconPublicId;
       if (updates.color) updateDoc.color = updates.color;
-      
+
       const result = await collection.findOneAndUpdate(
         { _id: new ObjectId(id) },
         { $set: updateDoc },
         { returnDocument: 'after' }
       );
-      
+
       return result ? documentToCategory(result) : null;
     } catch (error) {
       console.error('Error updating category:', error);
@@ -505,17 +536,17 @@ export class DevotionalContentService {
       const db = await getDatabase();
       const categoriesCollection = db.collection<CategoryDocument>(CATEGORIES_COLLECTION);
       const contentCollection = db.collection<DevotionalContentDocument>(COLLECTION_NAME);
-      
+
       // Check if category is being used by any content
-      const contentUsingCategory = await contentCollection.findOne({ 
+      const contentUsingCategory = await contentCollection.findOne({
         categoryId: id
       });
       if (contentUsingCategory) {
         throw new Error('Cannot delete category that is being used by content');
       }
-      
+
       const result = await categoriesCollection.deleteOne({ _id: new ObjectId(id) });
-      
+
       return result.deletedCount > 0;
     } catch (error) {
       console.error('Error deleting category:', error);
@@ -529,14 +560,14 @@ export class DevotionalContentService {
       const db = await getDatabase();
       const collection = db.collection<DevotionalContentDocument>(COLLECTION_NAME);
       const categoriesCollection = db.collection<CategoryDocument>(CATEGORIES_COLLECTION);
-      
+
       // Check if collection already has data
       const count = await collection.countDocuments();
       if (count > 0) {
         console.log('Database already has data, skipping initialization');
         return;
       }
-      
+
       // Initialize default categories
       const defaultCategories = [
         { name: 'bhajan', label: 'भजन', description: 'भक्ति गीत', icon: '🙏', color: 'blue' },
@@ -545,24 +576,24 @@ export class DevotionalContentService {
         { name: 'shloka', label: 'श्लोक', description: 'संस्कृत श्लोक', icon: '📜', color: 'purple' },
         { name: 'kirtan', label: 'कीर्तन', description: 'भक्ति कीर्तन', icon: '🎵', color: 'green' }
       ];
-      
+
       const categoryDocuments = defaultCategories.map(categoryToDocument);
       await categoriesCollection.insertMany(categoryDocuments);
-      
+
       // Convert sample data to documents
       const documents = sampleData.map(content => contentToDocument(content));
-      
+
       // Insert sample data
       await collection.insertMany(documents);
-      
+
       // Create indexes for better performance
       await collection.createIndex({ slug: 1 }, { unique: true });
       await collection.createIndex({ categoryId: 1 });
       await collection.createIndex({ publishedAt: -1 });
       await collection.createIndex({ title: 'text', description: 'text', content: 'text' });
-      
+
       await categoriesCollection.createIndex({ name: 1 }, { unique: true });
-      
+
       console.log(`✅ Database initialized with ${sampleData.length} documents and ${defaultCategories.length} categories`);
     } catch (error) {
       console.error('Error initializing database:', error);
@@ -577,12 +608,12 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<AartiSessionDocument>(AARTI_SESSIONS_COLLECTION);
-      
+
       const documents = await collection
         .find({ isActive: true })
         .sort({ createdAt: -1 })
         .toArray();
-      
+
       return documents.map(documentToAartiSession);
     } catch (error) {
       console.error('Error fetching aarti sessions:', error);
@@ -595,9 +626,9 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<AartiSessionDocument>(AARTI_SESSIONS_COLLECTION);
-      
+
       const document = await collection.findOne({ _id: new ObjectId(id) });
-      
+
       return document ? documentToAartiSession(document) : null;
     } catch (error) {
       console.error('Error fetching aarti session by ID:', error);
@@ -610,9 +641,9 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<AartiSessionDocument>(AARTI_SESSIONS_COLLECTION);
-      
+
       const document = await collection.findOne({ slug, isActive: true });
-      
+
       return document ? documentToAartiSession(document) : null;
     } catch (error) {
       console.error('Error fetching aarti session by slug:', error);
@@ -625,21 +656,21 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<AartiSessionDocument>(AARTI_SESSIONS_COLLECTION);
-      
+
       // Check if slug already exists
       const existingSession = await collection.findOne({ slug: session.slug });
       if (existingSession) {
         throw new Error('Aarti session with this slug already exists');
       }
-      
+
       const document = aartiSessionToDocument(session);
       const result = await collection.insertOne(document);
-      
+
       const newSession = await collection.findOne({ _id: result.insertedId });
       if (!newSession) {
         throw new Error('Failed to retrieve created aarti session');
       }
-      
+
       return documentToAartiSession(newSession);
     } catch (error) {
       console.error('Error creating aarti session:', error);
@@ -652,23 +683,23 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<AartiSessionDocument>(AARTI_SESSIONS_COLLECTION);
-      
+
       // If updating slug, check for conflicts
       if (updates.slug) {
-        const existingSession = await collection.findOne({ 
-          slug: updates.slug, 
+        const existingSession = await collection.findOne({
+          slug: updates.slug,
           _id: { $ne: new ObjectId(id) }
         });
         if (existingSession) {
           throw new Error('Aarti session with this slug already exists');
         }
       }
-      
+
       // Create update document
       const updateDoc: Partial<AartiSessionDocument> = {
         updatedAt: new Date()
       };
-      
+
       // Only include fields that should be updated
       if (updates.title) updateDoc.title = updates.title;
       if (updates.slug) updateDoc.slug = updates.slug;
@@ -678,13 +709,13 @@ export class DevotionalContentService {
       if (updates.duration) updateDoc.duration = updates.duration;
       if (updates.lyrics) updateDoc.lyrics = updates.lyrics;
       if (updates.isActive !== undefined) updateDoc.isActive = updates.isActive;
-      
+
       const result = await collection.findOneAndUpdate(
         { _id: new ObjectId(id) },
         { $set: updateDoc },
         { returnDocument: 'after' }
       );
-      
+
       return result ? documentToAartiSession(result) : null;
     } catch (error) {
       console.error('Error updating aarti session:', error);
@@ -697,13 +728,13 @@ export class DevotionalContentService {
     try {
       const db = await getDatabase();
       const collection = db.collection<AartiSessionDocument>(AARTI_SESSIONS_COLLECTION);
-      
+
       const result = await collection.findOneAndUpdate(
         { _id: new ObjectId(id) },
         { $set: { isActive: false, updatedAt: new Date() } },
         { returnDocument: 'after' }
       );
-      
+
       return result !== null;
     } catch (error) {
       console.error('Error deleting aarti session:', error);

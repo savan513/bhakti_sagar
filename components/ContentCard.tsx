@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { DevotionalContent } from '@/lib/data';
 import { Category } from '@/lib/db-service';
 import CategoryIcon from '@/components/CategoryIcon';
+import InteractionButtons from '@/components/InteractionButtons';
 import { Calendar, Tag, Heart, ArrowRight, Clock } from 'lucide-react';
 import { motion, Variants } from 'framer-motion';
 
@@ -17,22 +18,22 @@ interface ContentCardProps {
 export default function ContentCard({ content, categories, index = 0, featured = false }: ContentCardProps) {
   // Use the category from content if available, otherwise find by categoryId
   const categoryInfo = content.category || categories.find(cat => cat.id === content.categoryId);
-  
+
   // Fallback to default if category not found
   const defaultCategory = {
     icon: '📄',
     label: content.categoryId || 'Unknown',
     color: 'gray'
   };
-  
+
   const category = categoryInfo || defaultCategory;
-  
+
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('hi-IN', { 
-      year: 'numeric', 
-      month: 'short', 
-      day: 'numeric' 
+    return date.toLocaleDateString('hi-IN', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
     });
   };
 
@@ -51,25 +52,25 @@ export default function ContentCard({ content, categories, index = 0, featured =
           <div className="p-4 pb-2">
             <div className={`inline-flex items-center space-x-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-${category.color}-100 text-${category.color}-800 border border-${category.color}-200`}>
               <Tag className="h-3 w-3" />
-              <CategoryIcon 
-                icon={category.icon} 
+              <CategoryIcon
+                icon={category.icon}
                 alt={category.label}
                 size="sm"
               />
               <span>{category.label}</span>
-        </div>
-      </div>
-      
+            </div>
+          </div>
+
           {/* Content */}
           <div className="flex-1 flex flex-col p-4 pt-2 relative z-10">
             <h3 className={`font-bold text-gray-900 font-hindi mb-3 line-clamp-2 group-hover:text-${category.color}-700 transition-colors ${featured ? 'text-xl' : 'text-lg'}`}>
-          {content.title}
+              {content.title}
             </h3>
-      
+
             <p className="text-gray-600 font-serif text-sm leading-relaxed mb-4 line-clamp-3 flex-1">
-        {content.description}
-      </p>
-      
+              {content.description}
+            </p>
+
             {/* Tags */}
             {content.tags.length > 0 && (
               <div className="flex flex-wrap gap-1 mb-4">
@@ -79,9 +80,9 @@ export default function ContentCard({ content, categories, index = 0, featured =
                     className="inline-flex items-center px-2 py-1 text-xs font-medium bg-gray-100 text-gray-700 rounded-md border"
                   >
                     <Tag className="h-3 w-3 mr-1" />
-            {tag}
-          </span>
-        ))}
+                    {tag}
+                  </span>
+                ))}
                 {content.tags.length > 3 && (
                   <span className="inline-flex items-center px-2 py-1 text-xs font-medium bg-gray-100 text-gray-500 rounded-md border">
                     +{content.tags.length - 3}
@@ -89,7 +90,7 @@ export default function ContentCard({ content, categories, index = 0, featured =
                 )}
               </div>
             )}
-            
+
             {/* Meta Information */}
             <div className="flex items-center justify-between text-xs text-gray-500 pt-3 border-t border-gray-100">
               <div className="flex items-center space-x-1">
@@ -97,16 +98,26 @@ export default function ContentCard({ content, categories, index = 0, featured =
                 <time dateTime={content.publishedAt}>
                   {formatDate(content.publishedAt)}
                 </time>
-      </div>
-      
-              <div className="flex items-center space-x-1 text-gray-400 group-hover:text-primary-600 transition-colors">
-                <span className="text-xs">पढ़ें</span>
-                <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
+              </div>
+
+              <div className="flex items-center space-x-3">
+                <div onClick={(e) => e.preventDefault()}>
+                  <InteractionButtons
+                    slug={content.slug}
+                    initialLikes={content.likes}
+                    initialDislikes={content.dislikes}
+                    size="sm"
+                  />
+                </div>
+                <div className="flex items-center space-x-1 text-gray-400 group-hover:text-primary-600 transition-colors">
+                  <span className="text-xs">पढ़ें</span>
+                  <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
+                </div>
               </div>
             </div>
           </div>
         </div>
-        </Link>
+      </Link>
     </motion.div>
   );
 } 

@@ -7,11 +7,11 @@ import AdminLayout from '@/components/AdminLayout';
 import { DevotionalContent } from '@/lib/data';
 import { Category } from '@/lib/db-service';
 import CategoryIcon from '@/components/CategoryIcon';
-import { 
-  Plus, 
-  Edit, 
-  Trash2, 
-  Eye, 
+import {
+  Plus,
+  Edit,
+  Trash2,
+  Eye,
   Search,
   Filter,
   Calendar,
@@ -19,7 +19,9 @@ import {
   Loader2,
   AlertTriangle,
   X,
-  FileText
+  FileText,
+  ThumbsUp,
+  ThumbsDown
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -52,14 +54,14 @@ export default function ContentManagement() {
         contentResponse.json(),
         categoriesResponse.json()
       ]);
-      
+
       if (contentData.success) {
         setContent(contentData.data);
-    }
+      }
 
       if (categoriesData.success) {
         setCategories(categoriesData.data);
-    }
+      }
     } catch (error) {
       console.error('Error loading data:', error);
     } finally {
@@ -79,7 +81,7 @@ export default function ContentManagement() {
       const response = await fetch(`/api/content/${deleteModal.content.id}`, {
         method: 'DELETE',
       });
-      
+
       if (response.ok) {
         setContent(prev => prev.filter(item => item.id !== deleteModal.content!.id));
         alert(t.contentDeleted);
@@ -91,7 +93,7 @@ export default function ContentManagement() {
       alert(t.error);
     } finally {
       setIsDeleting(null);
-    setDeleteModal({ isOpen: false, content: null });
+      setDeleteModal({ isOpen: false, content: null });
     }
   };
 
@@ -101,13 +103,13 @@ export default function ContentManagement() {
 
   // Filter content based on search and category
   const filteredContent = content.filter(item => {
-    const matchesSearch = !searchTerm || 
+    const matchesSearch = !searchTerm ||
       item.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
       item.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
-    
+
     const matchesCategory = !selectedCategory || item.categoryId === selectedCategory;
-    
+
     return matchesSearch && matchesCategory;
   });
 
@@ -153,35 +155,35 @@ export default function ContentManagement() {
           <div className="bg-white rounded-lg shadow border border-gray-200 p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Search */}
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                  <input
-                    type="text"
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                <input
+                  type="text"
                   placeholder={t.searchPlaceholder}
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
                   className="input pl-10"
-                  />
+                />
               </div>
 
               {/* Category Filter */}
               <div className="flex space-x-2">
                 <div className="relative flex-1">
                   <Filter className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
-                <select
-                  value={selectedCategory}
-                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  <select
+                    value={selectedCategory}
+                    onChange={(e) => setSelectedCategory(e.target.value)}
                     className="input pl-10 appearance-none"
-                >
+                  >
                     <option value="">{t.allCategories}</option>
                     {categories.map((category) => (
                       <option key={category.id} value={category.id}>
                         {category.icon && (category.icon.startsWith('http') || category.icon.startsWith('https')) ? '🖼️' : category.icon} {category.label}
                       </option>
                     ))}
-                </select>
+                  </select>
                 </div>
-                
+
                 {(searchTerm || selectedCategory) && (
                   <button
                     onClick={() => {
@@ -199,7 +201,7 @@ export default function ContentManagement() {
           </div>
 
           {/* Content List */}
-            {filteredContent.length === 0 ? (
+          {filteredContent.length === 0 ? (
             <div className="bg-white rounded-lg shadow border border-gray-200 p-12">
               <div className="text-center">
                 <FileText className="h-12 w-12 text-gray-300 mx-auto mb-4" />
@@ -207,17 +209,17 @@ export default function ContentManagement() {
                   {t.noContentFound}
                 </h3>
                 <p className="text-gray-500 mb-6">
-                  {searchTerm || selectedCategory ? 
-                    t.adjustSearchCriteria : 
+                  {searchTerm || selectedCategory ?
+                    t.adjustSearchCriteria :
                     t.addFirstContent
                   }
                 </p>
                 <Link href="/admin/create" className="btn-primary">
                   {t.createNewContent}
-                  </Link>
+                </Link>
               </div>
-              </div>
-            ) : (
+            </div>
+          ) : (
             <div className="bg-white rounded-lg shadow border border-gray-200 overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-gray-200">
@@ -235,6 +237,9 @@ export default function ContentManagement() {
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                         {t.contentTags}
                       </th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        {t.interactions}
+                      </th>
                       <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                         {t.actions}
                       </th>
@@ -243,85 +248,97 @@ export default function ContentManagement() {
                   <tbody className="bg-white divide-y divide-gray-200">
                     {filteredContent.map((item) => {
                       const categoryInfo = getCategoryInfo(item.categoryId);
-                      
+
                       return (
-                      <tr key={item.id} className="hover:bg-gray-50">
-                        <td className="px-6 py-4">
+                        <tr key={item.id} className="hover:bg-gray-50">
+                          <td className="px-6 py-4">
                             <div className="max-w-xs">
                               <div className="text-sm font-medium text-gray-900 font-hindi truncate">
-                              {item.title}
-                            </div>
+                                {item.title}
+                              </div>
                               <div className="text-sm text-gray-500 truncate">
-                              {item.description}
+                                {item.description}
+                              </div>
                             </div>
-                          </div>
-                        </td>
+                          </td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             {categoryInfo && (
                               <span className={`inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-${categoryInfo.color}-100 text-${categoryInfo.color}-800`}>
                                 <CategoryIcon icon={categoryInfo.icon} size="sm" />
                                 <span>{categoryInfo.label}</span>
-                          </span>
+                              </span>
                             )}
-                        </td>
+                          </td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             <div className="flex items-center text-sm text-gray-500">
                               <Calendar className="h-4 w-4 mr-1" />
                               {new Date(item.publishedAt).toLocaleDateString('hi-IN')}
                             </div>
-                        </td>
-                        <td className="px-6 py-4">
+                          </td>
+                          <td className="px-6 py-4">
                             <div className="flex flex-wrap gap-1 max-w-xs">
-                            {item.tags.slice(0, 2).map((tag, index) => (
+                              {item.tags.slice(0, 2).map((tag, index) => (
                                 <span key={index} className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
-                                {tag}
-                              </span>
-                            ))}
-                            {item.tags.length > 2 && (
+                                  {tag}
+                                </span>
+                              ))}
+                              {item.tags.length > 2 && (
                                 <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
                                   +{item.tags.length - 2}
-                              </span>
-                            )}
-                          </div>
-                        </td>
+                                </span>
+                              )}
+                            </div>
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap">
+                            <div className="flex items-center space-x-4 text-sm text-gray-500">
+                              <div className="flex items-center text-green-600" title="Likes">
+                                <ThumbsUp className="h-3 w-3 mr-1" />
+                                {item.likes || 0}
+                              </div>
+                              <div className="flex items-center text-red-600" title="Dislikes">
+                                <ThumbsDown className="h-3 w-3 mr-1" />
+                                {item.dislikes || 0}
+                              </div>
+                            </div>
+                          </td>
                           <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                          <div className="flex items-center justify-end space-x-2">
-                            <Link
-                              href={`/content/${item.slug}`}
+                            <div className="flex items-center justify-end space-x-2">
+                              <Link
+                                href={`/content/${item.slug}`}
                                 className="text-gray-400 hover:text-primary-600"
                                 title={t.viewAll}
-                            >
-                              <Eye className="h-4 w-4" />
-                            </Link>
-                            <Link
-                              href={`/admin/edit/${item.slug}`}
+                              >
+                                <Eye className="h-4 w-4" />
+                              </Link>
+                              <Link
+                                href={`/admin/edit/${item.slug}`}
                                 className="text-gray-400 hover:text-blue-600"
                                 title={t.editContent}
-                            >
-                              <Edit className="h-4 w-4" />
-                            </Link>
-                            <button
-                              onClick={() => handleDeleteClick(item)}
+                              >
+                                <Edit className="h-4 w-4" />
+                              </Link>
+                              <button
+                                onClick={() => handleDeleteClick(item)}
                                 className="text-gray-400 hover:text-red-600"
                                 title={t.deleteContent}
                                 disabled={isDeleting === item.id}
-                            >
+                              >
                                 {isDeleting === item.id ? (
                                   <Loader2 className="h-4 w-4 animate-spin" />
                                 ) : (
-                              <Trash2 className="h-4 w-4" />
+                                  <Trash2 className="h-4 w-4" />
                                 )}
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
                       );
                     })}
                   </tbody>
                 </table>
               </div>
-              </div>
-            )}
+            </div>
+          )}
         </div>
 
         {/* Delete Modal */}
@@ -338,22 +355,22 @@ export default function ContentManagement() {
                   </h3>
                   <p className="text-sm text-gray-500 mb-4">
                     {t.deleteConfirmMessage}
-                    </p>
+                  </p>
                   <p className="text-sm font-medium text-gray-900 mb-6 font-hindi">
                     &quot;{deleteModal.content.title}&quot;
                   </p>
                   <div className="flex justify-center space-x-4">
-                  <button
+                    <button
                       onClick={() => setDeleteModal({ isOpen: false, content: null })}
-                    className="btn-secondary"
-                  >
+                      className="btn-secondary"
+                    >
                       {t.cancel}
-                  </button>
-                  <button
-                    onClick={handleDeleteConfirm}
+                    </button>
+                    <button
+                      onClick={handleDeleteConfirm}
                       className="btn-danger"
                       disabled={isDeleting === deleteModal.content.id}
-                  >
+                    >
                       {isDeleting === deleteModal.content.id ? (
                         <>
                           <Loader2 className="h-4 w-4 animate-spin mr-2" />
@@ -362,7 +379,7 @@ export default function ContentManagement() {
                       ) : (
                         t.deleteContent
                       )}
-                  </button>
+                    </button>
                   </div>
                 </div>
               </div>

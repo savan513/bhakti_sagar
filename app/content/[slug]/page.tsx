@@ -7,6 +7,7 @@ import { DevotionalContent } from '@/lib/data';
 import { Category } from '@/lib/db-service';
 import MediaDisplay from '@/components/MediaDisplay';
 import CategoryIcon from '@/components/CategoryIcon';
+import InteractionButtons from '@/components/InteractionButtons';
 import { ArrowLeft, Calendar, Tag, Share2, BookOpen } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -30,16 +31,16 @@ export default function ContentPage({ params }: PageProps) {
           fetch('/api/content'),
           fetch('/api/categories')
         ]);
-        
+
         const [contentData, categoriesData] = await Promise.all([
           contentResponse.json(),
           categoriesResponse.json()
         ]);
-        
+
         if (categoriesData.success) {
           setCategories(categoriesData.data);
         }
-        
+
         if (contentData.success) {
           const foundContent = contentData.data.find((item: DevotionalContent) => item.slug === params.slug);
           if (foundContent) {
@@ -111,8 +112,8 @@ export default function ContentPage({ params }: PageProps) {
       <div className="max-w-6xl mx-auto px-3 sm:px-4 lg:px-6 py-4">
         {/* Back Navigation */}
         <div className="mb-4">
-          <Link 
-            href="/" 
+          <Link
+            href="/"
             className="inline-flex items-center text-orange-600 hover:text-orange-700 font-medium transition-colors duration-200 group"
           >
             <ArrowLeft className="h-4 w-4 mr-2 group-hover:-translate-x-1 transition-transform duration-200" />
@@ -126,12 +127,12 @@ export default function ContentPage({ params }: PageProps) {
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4 font-hindi leading-tight">
             {content.title}
           </h1>
-          
+
           {/* Meta Information Row */}
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <span className={`inline-flex items-center space-x-2 px-3 py-1.5 rounded-full text-sm font-medium bg-gradient-to-r from-${categoryInfo?.color || 'orange'}-100 to-${categoryInfo?.color || 'orange'}-200 text-${categoryInfo?.color || 'orange'}-800 shadow-sm`}>
-              <CategoryIcon 
-                icon={categoryInfo?.icon || '📄'} 
+              <CategoryIcon
+                icon={categoryInfo?.icon || '📄'}
                 alt={categoryInfo?.label || content.categoryId}
                 size="sm"
               />
@@ -150,15 +151,24 @@ export default function ContentPage({ params }: PageProps) {
               <Share2 className="h-3 w-3 mr-1" />
               {t.share}
             </button>
+
+            {/* Like/Dislike Buttons */}
+            <div className="flex items-center ml-auto sm:ml-0">
+              <InteractionButtons
+                slug={content.slug}
+                initialLikes={content.likes}
+                initialDislikes={content.dislikes}
+              />
+            </div>
           </div>
-          
+
           {/* Description */}
           <div className="bg-white rounded-lg shadow-sm p-4 mb-4 border border-orange-100">
             <p className="text-lg text-gray-700 leading-relaxed font-hindi">
               {content.description}
             </p>
           </div>
-          
+
           {/* Tags */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center text-sm text-gray-600 mr-2">
@@ -166,8 +176,8 @@ export default function ContentPage({ params }: PageProps) {
               <span className="font-medium">{t.tags}:</span>
             </div>
             {content.tags.map((tag, index) => (
-              <span 
-                key={index} 
+              <span
+                key={index}
                 className="inline-block bg-orange-100 text-orange-800 text-xs font-medium px-2 py-1 rounded-full hover:bg-orange-200 transition-colors duration-200"
               >
                 {tag}
@@ -189,10 +199,10 @@ export default function ContentPage({ params }: PageProps) {
             <BookOpen className="h-5 w-5 text-orange-600 mr-2" />
             <h2 className="text-xl font-bold text-gray-900 font-hindi">{t.mainContent}</h2>
           </div>
-          
+
           <div className="bg-white rounded-lg shadow-lg overflow-hidden border border-orange-100">
             <div className="bg-gradient-to-r from-orange-500 to-red-500 h-1"></div>
-            <div 
+            <div
               className="p-6 md:p-8 prose prose-lg max-w-none spiritual-content ql-editor"
               dangerouslySetInnerHTML={{ __html: content.content }}
               style={{
@@ -214,7 +224,7 @@ export default function ContentPage({ params }: PageProps) {
                   {t.otherCategories}
                 </h3>
               </div>
-              
+
               <div className="p-4">
                 <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
                   {categories
@@ -228,8 +238,8 @@ export default function ContentPage({ params }: PageProps) {
                       >
                         <div className="flex flex-col items-center text-center space-y-2">
                           <div className="w-10 h-10 bg-gradient-to-br from-orange-100 to-red-100 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
-                            <CategoryIcon 
-                              icon={category.icon} 
+                            <CategoryIcon
+                              icon={category.icon}
                               alt={category.label}
                               size="sm"
                             />
@@ -241,11 +251,11 @@ export default function ContentPage({ params }: PageProps) {
                       </Link>
                     ))}
                 </div>
-                
+
                 {categories.length > 13 && (
                   <div className="mt-4 text-center">
-                    <Link 
-                      href="/categories" 
+                    <Link
+                      href="/categories"
                       className="inline-flex items-center text-orange-600 hover:text-orange-700 font-medium transition-colors duration-200 text-sm"
                     >
                       {t.viewAllCategories}
@@ -261,14 +271,14 @@ export default function ContentPage({ params }: PageProps) {
         {/* Navigation Footer */}
         <div className="bg-white rounded-lg shadow-lg p-4 border border-orange-100">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-3">
-            <Link 
-              href="/" 
+            <Link
+              href="/"
               className="inline-flex items-center bg-gradient-to-r from-orange-500 to-red-500 text-white px-5 py-2.5 rounded-lg font-medium hover:from-orange-600 hover:to-red-600 transition-all duration-200 shadow-md hover:shadow-lg text-sm"
             >
               {t.viewAllContent}
             </Link>
-            <Link 
-              href={`/category/${categoryInfo?.name || content.categoryId}`} 
+            <Link
+              href={`/category/${categoryInfo?.name || content.categoryId}`}
               className="inline-flex items-center bg-gradient-to-r from-purple-500 to-pink-500 text-white px-5 py-2.5 rounded-lg font-medium hover:from-purple-600 hover:to-pink-600 transition-all duration-200 shadow-md hover:shadow-lg text-sm"
             >
               {t.moreSameCategory}

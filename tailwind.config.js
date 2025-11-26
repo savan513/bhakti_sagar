@@ -5,6 +5,12 @@ module.exports = {
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
+  safelist: [
+    {
+      pattern: /(bg|text|border|from|to|ring)-(blue|orange|red|purple|green|yellow|pink|indigo|saffron|crimson|gold|sandalwood|cream)-(50|100|200|300|400|500|600|700|800|900)/,
+      variants: ['hover', 'focus', 'group-hover'],
+    },
+  ],
   theme: {
     extend: {
       colors: {
