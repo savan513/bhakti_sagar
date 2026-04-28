@@ -6,6 +6,30 @@ import { ObjectId } from 'mongodb';
 const COLLECTION_NAME = 'devotional_content';
 const CATEGORIES_COLLECTION = 'categories';
 const AARTI_SESSIONS_COLLECTION = 'aarti_sessions';
+const USERS_COLLECTION = 'users';
+const OTPS_COLLECTION = 'otp_sessions';
+
+
+// User interface
+// User interface
+export interface User {
+  id: string;
+  name: string;
+  mobile: string;
+  role: 'user' | 'admin';
+  favorites: string[]; // Array of content IDs
+  likedContent?: string[]; // Array of content IDs
+  dislikedContent?: string[]; // Array of content IDs
+  createdAt: string;
+  updatedAt: string;
+}
+
+// OTP Session interface
+export interface OtpSession {
+  mobile: string;
+  otp: string;
+  expiresAt: Date;
+}
 
 // Category interface
 export interface Category {
@@ -38,6 +62,16 @@ export interface AartiSession {
 
 
 // MongoDB Document interfaces
+interface UserDocument extends Omit<User, 'id' | 'createdAt' | 'updatedAt'> {
+  _id?: ObjectId;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+interface OtpSessionDocument extends OtpSession {
+  _id?: ObjectId;
+}
+
 interface DevotionalContentDocument {
   _id?: ObjectId;
   title: string;
@@ -67,6 +101,22 @@ interface AartiSessionDocument extends Omit<AartiSession, 'id' | 'createdAt' | '
 }
 
 
+
+
+// Convert User document to interface
+function documentToUser(doc: UserDocument): User {
+  return {
+    id: doc._id?.toString() || '',
+    name: doc.name,
+    mobile: doc.mobile,
+    role: doc.role,
+    favorites: doc.favorites || [],
+    likedContent: doc.likedContent || [],
+    dislikedContent: doc.dislikedContent || [],
+    createdAt: doc.createdAt?.toISOString() || new Date().toISOString(),
+    updatedAt: doc.updatedAt?.toISOString() || new Date().toISOString()
+  };
+}
 
 // Convert MongoDB document to our DevotionalContent interface
 function documentToContent(doc: DevotionalContentDocument): DevotionalContent {
@@ -745,5 +795,183 @@ export class DevotionalContentService {
 
 }
 
+export class UserService {
+  // Create or Update OTP
+  static async createOtp(mobile: string, otp: string): Promise<void> {
+    const db = await getDatabase();
+    const collection = db.collection<OtpSessionDocument>(OTPS_COLLECTION);
+
+    // Expires in 5 minutes
+    const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+
+    await collection.updateOne(
+      { mobile },
+      { $set: { otp, expiresAt } },
+      { upsert: true }
+    );
+  }
+
+  // Verify OTP
+  static async verifyOtp(mobile: string, otp: string): Promise<boolean> {
+    const db = await getDatabase();
+    const collection = db.collection<OtpSessionDocument>(OTPS_COLLECTION);
+
+    const session = await collection.findOne({ mobile });
+
+    if (!session) return false;
+
+    if (session.otp !== otp) return false;
+
+    if (new Date() > session.expiresAt) return false;
+
+    // Delete OTP after successful verification
+    await collection.deleteOne({ mobile });
+
+    return true;
+  }
+
+  // Find User by Mobile
+  static async findUserByMobile(mobile: string): Promise<User | null> {
+    const db = await getDatabase();
+    const collection = db.collection<UserDocument>(USERS_COLLECTION);
+
+    const user = await collection.findOne({ mobile });
+    return user ? documentToUser(user) : null;
+  }
+
+  // Find User by ID
+  static async getUserById(id: string): Promise<User | null> {
+    const db = await getDatabase();
+    const collection = db.collection<UserDocument>(USERS_COLLECTION);
+
+    try {
+      const user = await collection.findOne({ _id: new ObjectId(id) });
+      return user ? documentToUser(user) : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  // Create User
+  static async createUser(name: string, mobile: string): Promise<User> {
+    const db = await getDatabase();
+    const collection = db.collection<UserDocument>(USERS_COLLECTION);
+
+    const now = new Date();
+    const newUser: UserDocument = {
+      name,
+      mobile,
+      role: 'user',
+      favorites: [],
+      createdAt: now,
+      updatedAt: now
+    };
+
+    const result = await collection.insertOne(newUser);
+
+    return {
+      id: result.insertedId.toString(),
+      name,
+      mobile,
+      role: 'user',
+      favorites: [],
+      createdAt: now.toISOString(),
+      updatedAt: now.toISOString()
+    };
+  }
+
+  // Toggle Favorite
+  static async toggleFavorite(userId: string, contentId: string): Promise<string[]> {
+    const db = await getDatabase();
+    const collection = db.collection<UserDocument>(USERS_COLLECTION);
+
+    const user = await collection.findOne({ _id: new ObjectId(userId) });
+    if (!user) throw new Error('User not found');
+
+    const favorites = user.favorites || [];
+    const index = favorites.indexOf(contentId);
+
+    let newFavorites;
+    if (index > -1) {
+      newFavorites = favorites.filter(id => id !== contentId);
+    } else {
+      newFavorites = [...favorites, contentId];
+    }
+
+    await collection.updateOne(
+      { _id: new ObjectId(userId) },
+      {
+        $set: {
+          favorites: newFavorites,
+          updatedAt: new Date()
+        }
+      }
+    );
+
+    return newFavorites;
+  }
+
+  // Toggle Interaction (Like/Dislike)
+  static async toggleInteraction(userId: string, contentId: string, action: 'like' | 'dislike'): Promise<User> {
+    const db = await getDatabase();
+    const collection = db.collection<UserDocument>(USERS_COLLECTION);
+
+    const user = await collection.findOne({ _id: new ObjectId(userId) });
+    if (!user) throw new Error('User not found');
+
+    let likedContent = user.likedContent || [];
+    let dislikedContent = user.dislikedContent || [];
+
+    // Remove from opposite list if present
+    if (action === 'like') {
+      if (dislikedContent.includes(contentId)) {
+        dislikedContent = dislikedContent.filter(id => id !== contentId);
+      }
+
+      if (likedContent.includes(contentId)) {
+        likedContent = likedContent.filter(id => id !== contentId); // Toggle off
+      } else {
+        likedContent = [...likedContent, contentId]; // Toggle on
+      }
+    } else if (action === 'dislike') {
+      if (likedContent.includes(contentId)) {
+        likedContent = likedContent.filter(id => id !== contentId);
+      }
+
+      if (dislikedContent.includes(contentId)) {
+        dislikedContent = dislikedContent.filter(id => id !== contentId); // Toggle off
+      } else {
+        dislikedContent = [...dislikedContent, contentId]; // Toggle on
+      }
+    }
+
+    await collection.updateOne(
+      { _id: new ObjectId(userId) },
+      {
+        $set: {
+          likedContent,
+          dislikedContent,
+          updatedAt: new Date()
+        }
+      }
+    );
+
+    return {
+      ...documentToUser(user),
+      likedContent,
+      dislikedContent
+    };
+  }
+
+  // Get All Users (Admin)
+  static async getAllUsers(): Promise<User[]> {
+    const db = await getDatabase();
+    const collection = db.collection<UserDocument>(USERS_COLLECTION);
+
+    const users = await collection.find().sort({ createdAt: -1 }).toArray();
+    return users.map(documentToUser);
+  }
+}
+
 // Export the class directly for static method access
-export const dbService = DevotionalContentService; 
+export const dbService = DevotionalContentService;

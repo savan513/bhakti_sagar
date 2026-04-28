@@ -310,7 +310,6 @@ export interface Translations {
   username: string;
   password: string;
   loggingIn: string;
-  login: string;
   loginInformation: string;
   usernamePasswordLoadedFromEnv: string;
   setAdminUsernamePassword: string;
@@ -319,6 +318,47 @@ export interface Translations {
   loadingAartiSession: string;
   sessionNotFound: string;
   sessionNotFoundMessage: string;
+
+  // Auth
+  welcome: string;
+  loginToAccess: string;
+  enterOtpSentTo: string;
+  mobileNumber: string;
+  sendOtp: string;
+  otp: string;
+  verifyOtp: string;
+  register: string;
+  registerAndLogin: string;
+  login: string;
+  yourName: string;
+  enterName: string;
+  enterValidMobile: string;
+  changeNumber: string;
+  devUseOtp: string;
+  pleaseEnterName: string;
+  verificationFailed: string;
+  failedToSendOtp: string;
+  somethingWentWrong: string;
+
+  // Profile
+  myProfile: string;
+  myFavorites: string;
+  noFavoritesYet: string;
+  exploreContent: string;
+  joined: string;
+  role: string;
+  admin: string;
+  user: string;
+
+  // Admin Users
+  userManagement: string;
+  totalUsers: string;
+  searchUsers: string;
+  noUsersFound: string;
+  userId: string;
+  name: string;
+  mobile: string;
+  joinedDate: string;
 }
 
 export const translations: Record<Language, Translations> = {
@@ -632,7 +672,6 @@ export const translations: Record<Language, Translations> = {
     username: 'उपयोगकर्ता नाम',
     password: 'पासवर्ड',
     loggingIn: 'लॉगिन हो रहा है...',
-    login: 'लॉगिन करें',
     loginInformation: 'प्रवेश जानकारी:',
     usernamePasswordLoadedFromEnv: 'उपयोगकर्ता नाम और पासवर्ड .env.local फ़ाइल से लोड होते हैं',
     setAdminUsernamePassword: 'ADMIN_USERNAME और ADMIN_PASSWORD सेट करें',
@@ -641,6 +680,47 @@ export const translations: Record<Language, Translations> = {
     loadingAartiSession: 'आरती सत्र लोड हो रहा है...',
     sessionNotFound: 'सत्र नहीं मिला',
     sessionNotFoundMessage: 'आपके द्वारा खोजा जा रहा आरती सत्र मौजूद नहीं है।',
+
+    // Auth
+    welcome: 'स्वागत है',
+    loginToAccess: 'भक्ति सागर में प्रवेश करने के लिए लॉग इन करें',
+    enterOtpSentTo: '{mobile} पर भेजा गया OTP दर्ज करें',
+    mobileNumber: 'मोबाइल नंबर',
+    sendOtp: 'OTP भेजें',
+    otp: 'OTP',
+    verifyOtp: 'OTP सत्यापित करें',
+    register: 'पंजीकरण करें',
+    registerAndLogin: 'रजिस्टर करें और प्रवेश करें',
+    login: 'लॉग इन करें',
+    yourName: 'आपका नाम',
+    enterName: 'अपना नाम दर्ज करें',
+    enterValidMobile: 'कृपया एक मान्य 10-अंकीय मोबाइल नंबर दर्ज करें',
+    changeNumber: 'नंबर बदलें',
+    devUseOtp: '(विकास के लिए: 123456 का उपयोग करें)',
+    pleaseEnterName: 'कृपया अपना नाम और OTP दर्ज करें',
+    verificationFailed: 'सत्यापन विफल रहा',
+    failedToSendOtp: 'OTP भेजने में विफल',
+    somethingWentWrong: 'कुछ गलत हो गया',
+
+    // Profile
+    myProfile: 'मेरी प्रोफाइल',
+    myFavorites: 'मेरी पसंदीदा सामग्री',
+    noFavoritesYet: 'आपने अभी तक कोई सामग्री पसंदीदा में नहीं जोड़ी है',
+    exploreContent: 'सामग्री खोजें',
+    joined: 'जुड़े',
+    role: 'भूमिका',
+    admin: 'एडमिन',
+    user: 'उपयोगकर्ता',
+
+    // Admin Users
+    userManagement: 'उपयोगकर्ता प्रबंधन',
+    totalUsers: 'कुल उपयोगकर्ता',
+    searchUsers: 'नाम या मोबाइल नंबर से खोजें...',
+    noUsersFound: 'कोई उपयोगकर्ता नहीं मिला',
+    userId: 'यूज़र आईडी',
+    name: 'नाम',
+    mobile: 'मोबाइल',
+    joinedDate: 'जुड़ने की तारीख',
   },
 
   en: {
@@ -953,7 +1033,6 @@ export const translations: Record<Language, Translations> = {
     username: 'Username',
     password: 'Password',
     loggingIn: 'Logging in...',
-    login: 'Login',
     loginInformation: 'Login Information:',
     usernamePasswordLoadedFromEnv: 'Username and password are loaded from .env.local file',
     setAdminUsernamePassword: 'Set ADMIN_USERNAME and ADMIN_PASSWORD',
@@ -962,6 +1041,47 @@ export const translations: Record<Language, Translations> = {
     loadingAartiSession: 'Loading aarti session...',
     sessionNotFound: 'Session Not Found',
     sessionNotFoundMessage: 'The aarti session you\'re looking for doesn\'t exist.',
+
+    // Auth
+    welcome: 'Welcome',
+    loginToAccess: 'Login to access Bhakti Sagar',
+    enterOtpSentTo: 'Enter OTP sent to {mobile}',
+    mobileNumber: 'Mobile Number',
+    sendOtp: 'Send OTP',
+    otp: 'OTP',
+    verifyOtp: 'Verify OTP',
+    register: 'Register',
+    registerAndLogin: 'Register & Login',
+    login: 'Login',
+    yourName: 'Your Name',
+    enterName: 'Enter your name',
+    enterValidMobile: 'Please enter a valid 10-digit mobile number',
+    changeNumber: 'Change Number',
+    devUseOtp: '(For development: Use 123456)',
+    pleaseEnterName: 'Please enter your name and OTP',
+    verificationFailed: 'Verification failed',
+    failedToSendOtp: 'Failed to send OTP',
+    somethingWentWrong: 'Something went wrong',
+
+    // Profile
+    myProfile: 'My Profile',
+    myFavorites: 'My Favorites',
+    noFavoritesYet: 'You haven\'t added any favorites yet',
+    exploreContent: 'Explore Content',
+    joined: 'Joined',
+    role: 'Role',
+    admin: 'Admin',
+    user: 'User',
+
+    // Admin Users
+    userManagement: 'User Management',
+    totalUsers: 'Total Users',
+    searchUsers: 'Search by name or mobile...',
+    noUsersFound: 'No users found',
+    userId: 'User ID',
+    name: 'Name',
+    mobile: 'Mobile',
+    joinedDate: 'Joined Date',
   },
 
   gu: {
@@ -1274,7 +1394,6 @@ export const translations: Record<Language, Translations> = {
     username: 'વપરાશકર્તા નામ',
     password: 'પાસવર્ડ',
     loggingIn: 'લોગિન થઈ રહ્યું છે...',
-    login: 'લોગિન કરો',
     loginInformation: 'લોગિન માહિતી:',
     usernamePasswordLoadedFromEnv: 'વપરાશકર્તા નામ અને પાસવર્ડ .env.local ફાઇલમાંથી લોડ થાય છે',
     setAdminUsernamePassword: 'ADMIN_USERNAME અને ADMIN_PASSWORD સેટ કરો',
@@ -1283,6 +1402,47 @@ export const translations: Record<Language, Translations> = {
     loadingAartiSession: 'આરતી સત્ર લોડ થઈ રહ્યું છે...',
     sessionNotFound: 'સત્ર મળ્યું નથી',
     sessionNotFoundMessage: 'તમે જે આરતી સત્ર શોધી રહ્યા છો તે અસ્તિત્વમાં નથી।',
+
+    // Auth
+    welcome: 'સ્વાગત છે',
+    loginToAccess: 'ભક્તિ સાગરમાં પ્રવેશ કરવા માટે લોગ ઇન કરો',
+    enterOtpSentTo: '{mobile} પર મોકલેલ OTP દાખલ કરો',
+    mobileNumber: 'મોબાઇલ નંબર',
+    sendOtp: 'OTP મોકલો',
+    otp: 'OTP',
+    verifyOtp: 'OTP ચકાસો',
+    register: 'રજીસ્ટર કરો',
+    registerAndLogin: 'રજીસ્ટર અને લોગ ઇન',
+    login: 'લોગ ઇન',
+    yourName: 'તમારું નામ',
+    enterName: 'તમારું નામ દાખલ કરો',
+    enterValidMobile: 'કૃપા કરીને માન્ય 10-અંકનો મોબાઇલ નંબર દાખલ કરો',
+    changeNumber: 'નંબર બદલો',
+    devUseOtp: '(વિકાસ માટે: 123456 નો ઉપયોગ કરો)',
+    pleaseEnterName: 'કૃપા કરીને તમારું નામ અને OTP દાખલ કરો',
+    verificationFailed: 'ચકાસણી નિષ્ફળ',
+    failedToSendOtp: 'OTP મોકલવામાં નિષ્ફળ',
+    somethingWentWrong: 'કંઈક ખોટું થયું',
+
+    // Profile
+    myProfile: 'મારી પ્રોફાઇલ',
+    myFavorites: 'મારી મનપસંદ સામગ્રી',
+    noFavoritesYet: 'તમે હજી સુધી કોઈ મનપસંદ ઉમેર્યું નથી',
+    exploreContent: 'સામગ્રી અન્વેષણ કરો',
+    joined: 'જોડાયા',
+    role: 'ભૂમિકા',
+    admin: 'એડમિન',
+    user: 'વપરાશકર્તા',
+
+    // Admin Users
+    userManagement: 'વપરાશકર્તા વ્યવસ્થાપન',
+    totalUsers: 'કુલ વપરાશકર્તાઓ',
+    searchUsers: 'નામ અથવા મોબાઇલ દ્વારા શોધો...',
+    noUsersFound: 'કોઈ વપરાશકર્તાઓ મળ્યા નથી',
+    userId: 'વપરાશકર્તા ID',
+    name: 'નામ',
+    mobile: 'મોબાઇલ',
+    joinedDate: 'જોડાયા તારીખ',
   },
 };
 

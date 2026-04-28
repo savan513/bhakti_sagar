@@ -3,15 +3,16 @@
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
 import { clearAdminSession } from '@/lib/auth';
-import { 
-  LayoutDashboard, 
-  FileText, 
-  Plus, 
-  LogOut, 
+import {
+  LayoutDashboard,
+  FileText,
+  Plus,
+  LogOut,
   Home,
   Settings,
   Tag,
-  Music
+  Music,
+  Users
 } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -59,6 +60,12 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       label: 'Aarti Management',
       icon: Music,
       active: pathname.startsWith('/admin/aarti')
+    },
+    {
+      href: '/admin/users',
+      label: 'User Management',
+      icon: Users,
+      active: pathname === '/admin/users'
     }
   ];
 
@@ -73,15 +80,15 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                 {t.adminPanel}
               </Link>
               <span className="text-gray-400">|</span>
-              <Link 
-                href="/" 
+              <Link
+                href="/"
                 className="flex items-center space-x-1 text-gray-600 hover:text-primary-600 transition-colors"
               >
                 <Home className="h-4 w-4" />
                 <span className="text-sm">{t.viewWebsite}</span>
               </Link>
             </div>
-            
+
             <div className="flex items-center space-x-4">
               <span className="text-sm text-gray-600">{t.loggedInAs}</span>
               <button
@@ -105,11 +112,10 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`flex items-center space-x-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                      item.active
-                        ? 'bg-primary-100 text-primary-700 border-r-2 border-primary-600'
-                        : 'text-gray-700 hover:bg-gray-100'
-                    }`}
+                    className={`flex items-center space-x-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${item.active
+                      ? 'bg-primary-100 text-primary-700 border-r-2 border-primary-600'
+                      : 'text-gray-700 hover:bg-gray-100'
+                      }`}
                   >
                     <item.icon className="h-5 w-5" />
                     <span>{item.label}</span>

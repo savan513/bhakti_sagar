@@ -8,10 +8,10 @@ import CategoryIcon from '@/components/CategoryIcon';
 import { DevotionalContent } from '@/lib/data';
 import { Category } from '@/lib/db-service';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { 
-  Plus, 
-  FileText, 
-  Eye, 
+import {
+  Plus,
+  FileText,
+  Eye,
   TrendingUp,
   Calendar,
   Tag,
@@ -28,6 +28,7 @@ interface DashboardStats {
   totalCategories: number;
   contentThisMonth: number;
   contentThisWeek: number;
+  totalUsers: number;
 }
 
 export default function AdminDashboard() {
@@ -38,7 +39,8 @@ export default function AdminDashboard() {
     recentContent: [],
     totalCategories: 0,
     contentThisMonth: 0,
-    contentThisWeek: 0
+    contentThisWeek: 0,
+    totalUsers: 0
   });
   const [categories, setCategories] = useState<Category[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -50,35 +52,38 @@ export default function AdminDashboard() {
   const loadDashboardData = async () => {
     try {
       setIsLoading(true);
-      const [contentResponse, categoriesResponse] = await Promise.all([
+      const [contentResponse, categoriesResponse, usersResponse] = await Promise.all([
         fetch('/api/content'),
-        fetch('/api/categories')
+        fetch('/api/categories'),
+        fetch('/api/admin/users')
       ]);
-      
-      const [contentData, categoriesData] = await Promise.all([
+
+      const [contentData, categoriesData, usersData] = await Promise.all([
         contentResponse.json(),
-        categoriesResponse.json()
+        categoriesResponse.json(),
+        usersResponse.json()
       ]);
-      
+
       if (contentData.success && categoriesData.success) {
         const content: DevotionalContent[] = contentData.data;
         const categories: Category[] = categoriesData.data;
-        
+        const totalUsers = usersData.success ? usersData.data.length : 0;
+
         setCategories(categories);
-        
+
         // Calculate statistics
         const now = new Date();
         const oneWeekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
         const oneMonthAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-        
+
         const contentByCategory: Record<string, number> = {};
         let contentThisWeek = 0;
         let contentThisMonth = 0;
-        
+
         content.forEach(item => {
           // Count by category
           contentByCategory[item.categoryId] = (contentByCategory[item.categoryId] || 0) + 1;
-          
+
           // Count by time
           const publishedDate = new Date(item.publishedAt);
           if (publishedDate >= oneWeekAgo) {
@@ -88,19 +93,20 @@ export default function AdminDashboard() {
             contentThisMonth++;
           }
         });
-        
+
         // Get recent content (last 5)
         const recentContent = content
           .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
           .slice(0, 5);
-        
+
         setStats({
           totalContent: content.length,
           contentByCategory,
           recentContent,
           totalCategories: categories.length,
           contentThisMonth,
-          contentThisWeek
+          contentThisWeek,
+          totalUsers
         });
       }
     } catch (error) {
@@ -225,7 +231,7 @@ export default function AdminDashboard() {
                   {t.addNewContent}
                 </span>
               </Link>
-              
+
               <Link
                 href="/admin/content"
                 className="flex items-center justify-center p-4 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors group"
@@ -235,7 +241,7 @@ export default function AdminDashboard() {
                   {t.viewAllContent}
                 </span>
               </Link>
-              
+
               <Link
                 href="/admin/categories"
                 className="flex items-center justify-center p-4 bg-green-50 border border-green-200 rounded-lg hover:bg-green-100 transition-colors group"
@@ -257,18 +263,18 @@ export default function AdminDashboard() {
               {Object.keys(stats.contentByCategory).length > 0 ? (
                 <div className="space-y-3">
                   {Object.entries(stats.contentByCategory)
-                    .sort(([,a], [,b]) => (b as number) - (a as number))
+                    .sort(([, a], [, b]) => (b as number) - (a as number))
                     .map(([categoryId, count]) => {
                       const categoryInfo = getCategoryInfo(categoryId);
                       const percentage = (((count as number) / stats.totalContent) * 100).toFixed(1);
                       const colorClasses = getColorClasses(categoryInfo?.color || 'gray');
-                      
+
                       return (
                         <div key={categoryId} className="flex items-center justify-between">
                           <div className="flex items-center space-x-2">
                             {categoryInfo && (
-                              <CategoryIcon 
-                                icon={categoryInfo.icon} 
+                              <CategoryIcon
+                                icon={categoryInfo.icon}
                                 alt={categoryInfo.label}
                                 size="md"
                               />
@@ -313,13 +319,13 @@ export default function AdminDashboard() {
                   View All →
                 </Link>
               </div>
-              
+
               {stats.recentContent.length > 0 ? (
                 <div className="space-y-3">
                   {stats.recentContent.map((item: DevotionalContent) => {
                     const categoryInfo = getCategoryInfo(item.categoryId);
                     const colorClasses = getColorClasses(categoryInfo?.color || 'gray');
-                    
+
                     return (
                       <div
                         key={item.id}
@@ -328,8 +334,8 @@ export default function AdminDashboard() {
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center space-x-2 mb-1">
                             {categoryInfo && (
-                              <CategoryIcon 
-                                icon={categoryInfo.icon} 
+                              <CategoryIcon
+                                icon={categoryInfo.icon}
                                 alt={categoryInfo.label}
                                 size="sm"
                               />
@@ -346,7 +352,7 @@ export default function AdminDashboard() {
                             {new Date(item.publishedAt).toLocaleDateString()}
                           </p>
                         </div>
-                        
+
                         <div className="flex items-center space-x-1 ml-2">
                           <Link
                             href={`/content/${item.slug}`}
@@ -397,7 +403,7 @@ export default function AdminDashboard() {
                     Avg Content per Category
                   </div>
                 </div>
-                
+
                 <div className="text-center p-4 bg-green-50 rounded-lg">
                   <div className="text-2xl font-bold text-green-600">
                     {stats.contentThisMonth > 0 ? Math.round(stats.contentThisMonth / 4) : 0}
@@ -406,10 +412,10 @@ export default function AdminDashboard() {
                     Avg per Week
                   </div>
                 </div>
-                
+
                 <div className="text-center p-4 bg-orange-50 rounded-lg">
                   <div className="text-2xl font-bold text-orange-600">
-                    {stats.totalContent > 0 ? 
+                    {stats.totalContent > 0 ?
                       Object.keys(stats.contentByCategory).length : 0}
                   </div>
                   <div className="text-sm text-orange-800">

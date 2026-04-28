@@ -104,11 +104,12 @@ export default function ContentCard({ content, categories, index = 0, featured =
                 <div onClick={(e) => e.preventDefault()}>
                   <InteractionButtons
                     slug={content.slug}
+                    contentId={content.id}
                     initialLikes={content.likes}
                     initialDislikes={content.dislikes}
                     size="sm"
-                  />
-                </div>
+                    showLabels={true}
+                  />      </div>
                 <div className="flex items-center space-x-1 text-gray-400 group-hover:text-primary-600 transition-colors">
                   <span className="text-xs">पढ़ें</span>
                   <ArrowRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />

@@ -10,6 +10,7 @@ import CategoryIcon from '@/components/CategoryIcon';
 import InteractionButtons from '@/components/InteractionButtons';
 import { ArrowLeft, Calendar, Tag, Share2, BookOpen } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface PageProps {
   params: {
@@ -152,12 +153,14 @@ export default function ContentPage({ params }: PageProps) {
               {t.share}
             </button>
 
-            {/* Like/Dislike Buttons */}
-            <div className="flex items-center ml-auto sm:ml-0">
+            {/* Interaction Buttons (Like, Dislike, Favorite) */}
+            <div className="flex items-center ml-auto sm:ml-0 bg-white px-3 py-1.5 rounded-full shadow-sm">
               <InteractionButtons
                 slug={content.slug}
+                contentId={content.id}
                 initialLikes={content.likes}
                 initialDislikes={content.dislikes}
+                size="md"
               />
             </div>
           </div>
