@@ -22,7 +22,7 @@
     "mongodb": "^6.17.0",
     "mongoose": "^8.16.1",
     "multer": "^2.0.1",
-    "next": "14.0.3",
+    "next": "14.2.35",
     "next-cloudinary": "^6.16.0",
     "quill": "^2.0.3",
     "react": "^18.2.0",
